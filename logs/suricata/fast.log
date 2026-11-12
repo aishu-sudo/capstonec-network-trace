@@ -1,0 +1,1 @@
+11/09/2026-17:33:58.320693  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80

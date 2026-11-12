@@ -1,0 +1,1 @@
+alert ip any any -> 8.8.8.8 any (msg:"NetworkTrace TEST ALERT - traffic to test host"; sid:1000001; rev:1;)
