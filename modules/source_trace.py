@@ -34,7 +34,15 @@ def run_traceroute(destination):
     )
     return result.stdout
 
+def get_public_ip():
+    try:
+        resp = requests.get("https://api.ipify.org?format=json", timeout=5)
+        return resp.json().get("ip")
+    except Exception:
+        return None
 
+
+        
 def parse_hops(tracert_output):
     hops = []
     for line in tracert_output.splitlines():
@@ -46,10 +54,11 @@ def parse_hops(tracert_output):
     return hops
 
 
-def send_to_networktrace(hostname, local_ip, destination, hops):
+def send_to_networktrace(hostname, local_ip, destination, hops, public_ip=None):
     payload = {
         "device_hostname": hostname,
         "device_ip": local_ip,
+        "public_ip": public_ip,
         "destination": destination,
         "hops": hops,
         "ts": datetime.utcnow().isoformat(),
@@ -65,11 +74,12 @@ if __name__ == "__main__":
 
     destination = sys.argv[1]
     hostname, local_ip = get_local_info()
-    print(f"Local device: {hostname} ({local_ip})")
+    public_ip = get_public_ip()
+    print(f"Local device: {hostname} ({local_ip}) | Public IP: {public_ip}")
 
     print(f"Tracing route to {destination}...")
     output = run_traceroute(destination)
     hops = parse_hops(output)
     print(f"Found {len(hops)} hops")
 
-    send_to_networktrace(hostname, local_ip, destination, hops)
+    send_to_networktrace(hostname, local_ip, destination, hops, public_ip)

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetworkTrace — Investigation Dashboard</title>
+    <style>
+         :root {
+            --bg: #0f1419;
+            --panel: #1a2029;
+            --border: #2a3340;
+            --text: #e6e9ef;
+            --muted: #8b95a5;
+            --red: #ff5c5c;
+            --yellow: #ffcc4d;
+            --green: #4dd98a;
+            --gray: #6b7684;
+            --accent: #4d9fff;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        
+        header {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        header .sub {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            height: calc(100vh - 73px);
+        }
+        
+        .list-panel {
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .inv-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        
+        .inv-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .inv-card.active {
+            border-color: var(--accent);
+            background: #1f2938;
+        }
+        
+        .inv-card .url {
+            font-size: 13px;
+            word-break: break-all;
+            margin-bottom: 6px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-RED {
+            background: rgba(255, 92, 92, 0.15);
+            color: var(--red);
+        }
+        
+        .badge-YELLOW {
+            background: rgba(255, 204, 77, 0.15);
+            color: var(--yellow);
+        }
+        
+        .badge-GREEN {
+            background: rgba(77, 217, 138, 0.15);
+            color: var(--green);
+        }
+        
+        .inv-card .ts {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+        
+        .detail-panel {
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .empty-state {
+            color: var(--muted);
+            text-align: center;
+            margin-top: 100px;
+            font-size: 14px;
+        }
+        
+        .section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+        }
+        
+        .section h3 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .conf {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        
+        .conf-Confirmed {
+            background: rgba(77, 217, 138, 0.15);
+            color: var(--green);
+        }
+        
+        .conf-Strongly {
+            background: rgba(77, 159, 255, 0.15);
+            color: var(--accent);
+        }
+        
+        .conf-Potentially {
+            background: rgba(255, 204, 77, 0.15);
+            color: var(--yellow);
+        }
+        
+        .conf-Unknown {
+            background: rgba(107, 118, 132, 0.15);
+            color: var(--gray);
+        }
+        
+        .row {
+            display: flex;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #222a35;
+        }
+        
+        .row:last-child {
+            border-bottom: none;
+        }
+        
+        .row .label {
+            color: var(--muted);
+            width: 160px;
+            flex-shrink: 0;
+        }
+        
+        .row .val {
+            word-break: break-word;
+        }
+        
+        .evidence-item {
+            background: #11161d;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin: 6px 0;
+            font-size: 12px;
+            font-family: 'SF Mono', Consolas, monospace;
+            color: #c5cad3;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+        
+        .header-top h2 {
+            margin: 0;
+            font-size: 18px;
+            word-break: break-all;
+            max-width: 700px;
+        }
+        
+        .refresh-btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .refresh-btn:hover {
+            opacity: 0.85;
+        }
+        
+        .loading {
+            color: var(--muted);
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>NetworkTrace Investigation Dashboard</h1>
+
+        </div>
+        <button class="refresh-btn" onclick="loadInvestigations()">Refresh</button>
+    </header>
+
+    <div class="layout">
+        <div class="list-panel" id="list-panel">
+            <div class="loading">Loading investigations…</div>
+        </div>
+        <div class="detail-panel" id="detail-panel">
+            <div class="empty-state">Select an investigation from the left to view its full correlation report.</div>
+        </div>
+    </div>
+
+    <script>
+        const API = window.location.origin;
+        let activeId = null;
+
+        function badgeClass(risk) {
+            return "badge badge-" + (risk || "GREEN");
+        }
+
+        function confClass(conf) {
+            if (!conf) return "conf conf-Unknown";
+            const key = conf.split(" ")[0]; // "Confirmed", "Strongly", "Potentially", "Unknown"
+            return "conf conf-" + key;
+        }
+
+        async function loadInvestigations() {
+            const panel = document.getElementById("list-panel");
+            panel.innerHTML = '<div class="loading">Loading…</div>';
+            try {
+                const res = await fetch(`${API}/investigations`);
+                const data = await res.json();
+                if (!data.length) {
+                    panel.innerHTML = '<div class="empty-state">No investigations yet.</div>';
+                    return;
+                }
+                panel.innerHTML = "";
+                data.forEach(inv => {
+                    const card = document.createElement("div");
+                    card.className = "inv-card" + (inv.id === activeId ? " active" : "");
+                    card.onclick = () => loadReport(inv.id);
+                    card.innerHTML = `
+  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+    <span class="${badgeClass(inv.risk_level)}">${inv.risk_level}</span>
+    <button onclick="deleteInvestigation(event, ${inv.id})" style="background:none;border:none;color:#8b95a5;cursor:pointer;font-size:14px;padding:0;">✕</button>
+  </div>
+  <div class="url">${inv.url}</div>
+  <div class="ts">#${inv.id} · ${formatDate(inv.detected_at)}</div>
+`;
+                    panel.appendChild(card);
+                });
+            } catch (e) {
+                panel.innerHTML = '<div class="empty-state">Could not reach NetworkTrace API.</div>';
+            }
+        }
+
+        async function loadReport(id) {
+            activeId = id;
+            loadInvestigations(); // re-render to highlight active card
+            const panel = document.getElementById("detail-panel");
+            panel.innerHTML = '<div class="loading">Loading investigation #' + id + '…</div>';
+
+            try {
+                const res = await fetch(`${API}/full-report/${id}`);
+                const r = await res.json();
+
+                if (r.error) {
+                    panel.innerHTML = `<div class="empty-state">${r.error}</div>`;
+                    return;
+                }
+
+                let html = `
+      <div class="header-top">
+  <h2>${r.url}</h2>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button class="refresh-btn" onclick="investigateFull(${r.investigation_id})">🔍 Investigate Full</button>
+    <button class="refresh-btn" onclick="investigateNetwork(${r.investigation_id})">🌐 Run Network Analysis</button>
+    <button class="refresh-btn" onclick="downloadReportPDF(${r.investigation_id})">📄 Download PDF</button>
+    <span class="${badgeClass(r.phishguard_verdict.risk_level)}">${r.phishguard_verdict.risk_level}</span>
+</div>
+</div>
+
+      <div class="section">
+        <h3>1. PhishGuard Detection <span class="${confClass(r.phishguard_verdict.confidence)}">${r.phishguard_verdict.confidence}</span></h3>
+        <div class="row"><div class="label">Risk Level</div><div class="val">${r.phishguard_verdict.risk_level}</div></div>
+        <div class="row"><div class="label">Detected At</div><div class="val">${formatDate(r.phishguard_verdict.detected_at)}</div></div>
+      </div>
+
+      <div class="section">
+        <h3>2. Network Evidence (Zeek / Suricata / Wazuh) <span class="${confClass(r.network_evidence.confidence)}">${r.network_evidence.confidence}</span></h3>
+        <div class="row"><div class="label">Zeek Records</div><div class="val">${r.network_evidence.zeek.length}</div></div>
+    `;
+                r.network_evidence.zeek.forEach(z => {
+                    html += `<div class="evidence-item">[${z.log_type}] ${z.src_ip || "-"} → ${z.dest_ip || "-"}:${z.dest_port || "-"} ${z.query ? "query=" + z.query : ""} ${z.host ? "host=" + z.host : ""}</div>`;
+                });
+                html += `<div class="row"><div class="label">Wazuh/Suricata Alerts</div><div class="val">${r.network_evidence.wazuh_suricata.length}</div></div>`;
+                r.network_evidence.wazuh_suricata.forEach(w => {
+                    html += `<div class="evidence-item">[${w.signature}] severity=${w.severity} ${w.src_ip} → ${w.dest_ip}:${w.dest_port}</div>`;
+                });
+                html += `</div>`;
+
+                html += `
+      <div class="section">
+        <h3>3. Source Device Trace <span class="${confClass(r.source_trace.confidence)}">${r.source_trace.confidence}</span></h3>
+    `;
+                if (r.source_trace.latest_trace) {
+                    const t = r.source_trace.latest_trace;
+                    html += `
+        <div class="row"><div class="label">Device</div><div class="val">${t.device_hostname} (${t.device_ip})</div></div>
+        <div class="row"><div class="label">Destination</div><div class="val">${t.destination}</div></div>
+        <div class="row"><div class="label">Hops Found</div><div class="val">${(t.hops || []).length}</div></div>
+      `;
+                    (t.hops || []).forEach(h => {
+                        html += `<div class="evidence-item">Hop ${h.hop_number}: ${h.hop_ip}</div>`;
+                    });
+                } else {
+                    html += `<div class="row"><div class="label">Status</div><div class="val">No trace recorded</div></div>`;
+                }
+                html += `</div>`;
+
+                html += `
+      <div class="section">
+        <h3>4. Infrastructure Intelligence <span class="${confClass(r.infrastructure.confidence)}">${r.infrastructure.confidence}</span></h3>
+    `;
+                if (r.infrastructure.details) {
+                    const d = r.infrastructure.details;
+                    const dns = d.dns_json || {};
+                    const whois = d.whois_json || {};
+                    const asn = d.asn_json || {};
+                    const tls = d.tls_json || {};
+                    html += `
+        <div class="row"><div class="label">IP</div><div class="val">${d.ip || "N/A"}</div></div>
+        <div class="row"><div class="label">DNS A Records</div><div class="val">${JSON.stringify(dns.A || [])}</div></div>
+        <div class="row"><div class="label">DNS NS Records</div><div class="val">${JSON.stringify(dns.NS || [])}</div></div>
+        <div class="row"><div class="label">Registrar</div><div class="val">${whois.error ? "No record found" : (whois.registrar || "N/A")}</div></div>
+        <div class="row"><div class="label">ASN / Hosting</div><div class="val">${asn.error ? "No data (no resolvable IP)" : `${asn.asn} — ${asn.asn_description}`}</div></div>
+        <div class="row"><div class="label">Country</div><div class="val">${asn.country || "N/A"}</div></div>
+        <div class="row"><div class="label">TLS Issuer</div><div class="val">${tls.error ? "No certificate retrieved" : JSON.stringify(tls.issuer)}</div></div>
+      `;
+    } else {
+      html += `<div class="row"><div class="label">Status</div><div class="val">No infrastructure data recorded</div></div>`;
+    }
+    html += `</div>`;
+
+    html += `
+      <div class="section">
+        <h3>5. Attacker Attribution</h3>
+        <div class="row"><div class="label">Status</div><div class="val">${r.attacker_attribution.status}</div></div>
+        <div class="row"><div class="label">Reasoning</div><div class="val">${r.attacker_attribution.reason}</div></div>
+      </div>
+    `;
+
+    panel.innerHTML = html;
+  } catch (e) {
+    panel.innerHTML = '<div class="empty-state">Failed to load report.</div>';
+  }
+}
+async function investigateFull(id) {
+  const btn = event.target;
+  btn.disabled = true;
+  btn.textContent = "Investigating…";
+  try {
+    await fetch(`${API}/investigate-full/${id}`, { method: "POST" });
+    await loadReport(id); // reload to show new data
+  } catch (e) {
+    alert("Investigation failed: " + e);
+  }
+}
+async function investigateNetwork(id) {
+  const btn = event.target;
+  btn.disabled = true;
+  btn.textContent = "Running Zeek/Suricata/Wazuh…";
+  try {
+    const resp = await fetch(`${API}/investigate-network/${id}`, { method: "POST" });
+    const data = await resp.json();
+    console.log(data);
+    await loadReport(id);
+  } catch (e) {
+    alert("Network analysis failed: " + e);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🌐 Run Network Analysis";
+  }
+}
+async function downloadReportPDF(id) {
+  const res = await fetch(`${API}/full-report/${id}`);
+  const r = await res.json();
+
+  const win = window.open("", "_blank");
+  const genDate = new Date().toISOString();
+
+  function section(title, confidence, bodyHtml) {
+    return `
+      <div style="border:1px solid #ccc; border-radius:8px; padding:16px 20px; margin-bottom:14px; page-break-inside:avoid;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; color:#1a4d8f;">${title}</h3>
+          ${confidence ? `<span style="font-size:11px; padding:3px 10px; border-radius:12px; background:#eef; color:#1a4d8f; font-weight:600;">${confidence}</span>` : ""}
+        </div>
+        ${bodyHtml}
+      </div>`;
+  }
+
+  function row(label, val) {
+    return `<div style="display:flex; padding:4px 0; font-size:13px; border-bottom:1px solid #eee;">
+      <div style="width:160px; color:#666;">${label}</div>
+      <div style="flex:1; word-break:break-word;">${val}</div>
+    </div>`;
+  }
+
+  let zeekHtml = (r.network_evidence.zeek || []).map(z =>
+    `<div style="font-family:monospace; font-size:11px; background:#f5f5f5; padding:6px 10px; margin:4px 0; border-radius:4px;">
+      [${z.log_type}] ${z.src_ip || "-"} → ${z.dest_ip || "-"}:${z.dest_port || "-"} ${z.query ? "query=" + z.query : ""} ${z.host ? "host=" + z.host : ""}
+    </div>`).join("");
+
+  let wazuhHtml = (r.network_evidence.wazuh_suricata || []).map(w =>
+    `<div style="font-family:monospace; font-size:11px; background:#f5f5f5; padding:6px 10px; margin:4px 0; border-radius:4px;">
+      [${w.signature}] severity=${w.severity} ${w.src_ip} → ${w.dest_ip}:${w.dest_port}
+    </div>`).join("");
+
+  let sourceBody = "";
+  if (r.source_trace.latest_trace) {
+    const t = r.source_trace.latest_trace;
+    sourceBody = row("Device", `${t.device_hostname} (${t.device_ip})`) +
+      (t.public_ip ? row("Public IP", t.public_ip) : "") +
+      row("Destination", t.destination) +
+      row("Hops Found", (t.hops || []).length);
+  } else {
+    sourceBody = row("Status", "No trace recorded");
+  }
+
+  let infraBody = "";
+  if (r.infrastructure.details) {
+    const d = r.infrastructure.details;
+    const dns = d.dns_json || {};
+    const whois = d.whois_json || {};
+    const asn = d.asn_json || {};
+    const tls = d.tls_json || {};
+    const geo = d.geo_json || {};
+    infraBody = row("IP", d.ip || "N/A") +
+      row("DNS A Records", JSON.stringify(dns.A || [])) +
+      row("Registrar", whois.error ? "No record found" : (whois.registrar || "N/A")) +
+      row("ASN / Hosting", asn.error ? "No data" : `${asn.asn} — ${asn.asn_description}`) +
+      row("Country", asn.country || geo.country || "N/A") +
+      row("City", geo.city || "N/A") +
+      row("TLS Issuer", tls.error ? "No certificate retrieved" : JSON.stringify(tls.issuer));
+  } else {
+    infraBody = row("Status", "No infrastructure data recorded");
+  }
+
+  let originBody = "";
+  if (r.url_origin && r.url_origin.self_reported) {
+    const o = r.url_origin.self_reported;
+    originBody = row("Source App", o.source_app) + row("Notes", o.notes || "-");
+  } else {
+    originBody = row("Status", "Not provided by user");
+  }
+
+  const html = `
+    <html>
+    <head>
+      <title>NetworkTrace Report #${r.investigation_id}</title>
+      <style>
+        body { font-family: -apple-system, Segoe UI, Arial, sans-serif; color:#222; padding:30px; max-width:800px; margin:0 auto; }
+        h1 { font-size:20px; border-bottom:2px solid #1a4d8f; padding-bottom:10px; }
+        .meta { color:#666; font-size:12px; margin-bottom:20px; }
+      </style>
+    </head>
+    <body>
+      <h1>NetworkTrace Investigation Report</h1>
+      <div class="meta">
+        Investigation #${r.investigation_id} &nbsp;|&nbsp; Generated: ${formatDate(genDate)}
+      </div>
+      <p style="font-size:15px; word-break:break-all;"><b>URL:</b> ${r.url}</p>
+
+      ${section("1. PhishGuard Detection", r.phishguard_verdict.confidence,
+        row("Risk Level", r.phishguard_verdict.risk_level) +
+        row("Detected At", formatDate(r.phishguard_verdict.detected_at)))}
+
+      ${section("2. Network Evidence (Zeek / Suricata / Wazuh)", r.network_evidence.confidence,
+        row("Zeek Records", r.network_evidence.zeek.length) + zeekHtml +
+        row("Wazuh/Suricata Alerts", r.network_evidence.wazuh_suricata.length) + wazuhHtml)}
+
+      ${section("3. Source Device Trace", r.source_trace.confidence, sourceBody)}
+
+      ${section("4. Infrastructure Intelligence", r.infrastructure.confidence, infraBody)}
+
+      ${section("5. URL Origin (Self-Reported)", null, originBody)}
+
+      ${section("6. Attacker Attribution", r.attacker_attribution.status,
+        row("Status", r.attacker_attribution.status) +
+        row("Reasoning", r.attacker_attribution.reason))}
+
+      <p style="font-size:11px; color:#888; margin-top:20px; border-top:1px solid #ddd; padding-top:10px;">
+        This report was generated automatically by NetworkTrace. Confidence levels reflect evidence strength from independent sources, not legal or definitive proof of attribution.
+      </p>
+    </body>
+    </html>
+  `;
+
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 400);
+}
+function formatDate(iso) {
+  if (!iso) return "N/A";
+  try {
+    // Backend stores UTC timestamps without a timezone marker.
+    // Append "Z" so JavaScript correctly interprets it as UTC
+    // and converts it to the viewer's local time.
+    const isUtc = iso.includes("Z") || iso.includes("+");
+    const d = new Date(isUtc ? iso : iso + "Z");
+    return d.toLocaleString(undefined, {
+      year: "numeric", month: "short", day: "numeric",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+  } catch (e) {
+    return iso;
+  }
+}
+async function deleteInvestigation(event, id) {
+  event.stopPropagation(); // don't trigger the card's click-to-load-report
+  if (!confirm(`Delete investigation #${id}?`)) return;
+  await fetch(`${API}/investigations/${id}`, { method: "DELETE" });
+  if (activeId === id) {
+    activeId = null;
+    document.getElementById("detail-panel").innerHTML = '<div class="empty-state">Select an investigation from the left.</div>';
+  }
+  loadInvestigations();
+}
+loadInvestigations();
+    </script>
+</body>
+
+</html>

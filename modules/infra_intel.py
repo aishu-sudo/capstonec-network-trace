@@ -83,7 +83,8 @@ def get_tls_info(domain):
 def investigate(domain):
     dns_records = get_dns_records(domain)
     whois_info = get_whois_info(domain)
-    ip = dns_records.get("A", [None])[0]
+    a_records = dns_records.get("A", [])
+    ip = a_records[0] if a_records else None
     asn_info = get_asn_info(ip) if ip else {"error": "no A record"}
     tls_info = get_tls_info(domain)
 
@@ -94,6 +95,7 @@ def investigate(domain):
         "ip": ip,
         "asn": asn_info,
         "tls": tls_info,
+        "geolocation": get_geolocation(ip) if ip else {"error": "no IP available"},
     }
 
 
@@ -112,3 +114,22 @@ if __name__ == "__main__":
     result = investigate(domain)
     print(json.dumps(result, indent=2, default=str))
     send_to_networktrace(result)
+    
+def get_geolocation(ip):
+    if not ip:
+        return {"error": "no IP available"}
+    try:
+        resp = requests.get(f"http://ip-api.com/json/{ip}", timeout=5)
+        data = resp.json()
+        if data.get("status") == "success":
+            return {
+                "country": data.get("country"),
+                "region": data.get("regionName"),
+                "city": data.get("city"),
+                "lat": data.get("lat"),
+                "lon": data.get("lon"),
+                "isp": data.get("isp"),
+            }
+        return {"error": "lookup failed"}
+    except Exception as e:
+        return {"error": str(e)}
