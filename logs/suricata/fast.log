@@ -75,3 +75,7 @@
 11/25/2026-12:20:18.518141  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
 11/25/2026-12:22:05.927789  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
 11/25/2026-12:22:05.927293  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-16:48:54.822977  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-16:48:54.822477  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-17:05:03.986566  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-17:05:03.986066  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53

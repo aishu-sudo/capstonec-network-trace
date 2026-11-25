@@ -7,7 +7,7 @@ import subprocess
 import requests
 import json
 import sys
-
+from fastapi import FastAPI, BackgroundTasks
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "modules"))
 from infra_intel import investigate as run_infra_investigate, normalize_domain
 from source_trace import get_local_info, run_traceroute, parse_hops, get_public_ip
