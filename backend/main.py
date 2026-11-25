@@ -440,10 +440,14 @@ def investigate_full(investigation_id: int):
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                investigation_id, domain, json.dumps(infra_data["dns"]),
-                json.dumps(infra_data["whois"]), infra_data["ip"],
-                json.dumps(infra_data["asn"]), json.dumps(infra_data["tls"]),
-                json.dumps(infra_data.get("geo", {})),
+                investigation_id,
+                domain,
+                json.dumps(infra_data["dns"]),
+                json.dumps(infra_data["whois"]),
+                infra_data["ip"],
+                json.dumps(infra_data["asn"]),
+                json.dumps(infra_data["tls"]),
+                json.dumps(infra_data.get("geolocation") or infra_data.get("geo") or {}),
                 datetime.utcnow().isoformat(),
             ),
         )
@@ -492,6 +496,9 @@ def investigate_network(investigation_id: int):
     domain = normalize_domain(url)
     project_root = os.path.join(os.path.dirname(__file__), "..")
     pcap_path = os.path.join(project_root, "pcaps", f"auto_{investigation_id}.pcap")
+    zeek_logs_dir = os.path.join(project_root, "logs", "zeek")
+    suricata_logs_dir = os.path.join(project_root, "logs", "suricata")
+    rules_dir = os.path.join(project_root, "integrations", "suricata", "rules")
     result = {"domain": domain}
 
     try:
@@ -509,7 +516,6 @@ wrpcap(r'{pcap_path}', pkts)
         return result
 
     try:
-        zeek_logs_dir = os.path.join(project_root, "logs", "zeek")
         subprocess.run([
             "docker", "run", "--rm",
             "-v", f"{os.path.join(project_root, 'pcaps')}:/pcaps",
@@ -522,8 +528,6 @@ wrpcap(r'{pcap_path}', pkts)
         result["zeek_error"] = str(e)
 
     try:
-        suricata_logs_dir = os.path.join(project_root, "logs", "suricata")
-        rules_dir = os.path.join(project_root, "integrations", "suricata", "rules")
         subprocess.run([
             "docker", "run", "--rm",
             "-v", f"{os.path.join(project_root, 'pcaps')}:/pcaps",
@@ -555,7 +559,107 @@ wrpcap(r'{pcap_path}', pkts)
     except Exception as e:
         result["wazuh_error"] = str(e)
 
+    # Ingest local Suricata eve.json alerts directly for this investigation
+    try:
+        eve_path = os.path.join(suricata_logs_dir, "eve.json")
+        if os.path.exists(eve_path):
+            conn = sqlite3.connect(DB_PATH)
+            with open(eve_path, "r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    try:
+                        ev = json.loads(line)
+                    except Exception:
+                        continue
+                    if ev.get("event_type") == "alert":
+                        alert = ev.get("alert", {})
+                        alert_uid = f"suri-{investigation_id}-{ev.get('timestamp')}-{alert.get('signature_id')}"
+                        exists = conn.execute(
+                            "SELECT id FROM wazuh_evidence WHERE alert_id = ?", (alert_uid,)
+                        ).fetchone()
+                        if not exists:
+                            conn.execute(
+                                """
+                                INSERT INTO wazuh_evidence
+                                (investigation_id, alert_id, signature, severity, src_ip, dest_ip, dest_port, timestamp, received_at)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                """,
+                                (
+                                    investigation_id,
+                                    alert_uid,
+                                    alert.get("signature", "Suricata Alert"),
+                                    alert.get("severity"),
+                                    ev.get("src_ip"),
+                                    ev.get("dest_ip"),
+                                    ev.get("dest_port"),
+                                    ev.get("timestamp", datetime.utcnow().isoformat()),
+                                    datetime.utcnow().isoformat(),
+                                ),
+                            )
+            conn.commit()
+            conn.close()
+            result["suricata_ingested"] = "ok"
+    except Exception as e:
+        result["suricata_ingest_error"] = str(e)
+
     return result
+
+
+# ---------------- live search & auto-analyze endpoint ----------------
+
+@app.get("/analyze-domain")
+def analyze_or_fetch_domain(q: str):
+    domain = normalize_domain(q)
+    if not domain:
+        return {"error": "Invalid domain or URL"}
+
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    row = conn.execute(
+        "SELECT id FROM investigations WHERE url LIKE ? ORDER BY id DESC LIMIT 1",
+        (f"%{domain}%",),
+    ).fetchone()
+
+    if row:
+        inv_id = row["id"]
+        has_infra = conn.execute(
+            "SELECT id FROM infra_intel WHERE investigation_id = ?", (inv_id,)
+        ).fetchone()
+        has_zeek = conn.execute(
+            "SELECT id FROM zeek_evidence WHERE investigation_id = ?", (inv_id,)
+        ).fetchone()
+        conn.close()
+        if not has_infra:
+            investigate_full(inv_id)
+        if not has_zeek:
+            investigate_network(inv_id)
+        return full_report(inv_id)
+
+    conn.close()
+    full_url = q if "://" in q else f"http://{q}"
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.execute(
+        """
+        INSERT INTO investigations
+        (event_id, url, risk_level, detected_at, device_hostname, device_ip, received_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            f"web-{int(datetime.utcnow().timestamp())}",
+            full_url,
+            "YELLOW",
+            datetime.utcnow().isoformat(),
+            "web-portal",
+            None,
+            datetime.utcnow().isoformat(),
+        ),
+    )
+    inv_id = cur.lastrowid
+    conn.commit()
+    conn.close()
+
+    investigate_full(inv_id)
+    investigate_network(inv_id)
+    return full_report(inv_id)
 
 
 # ---------------- full correlated report ----------------
