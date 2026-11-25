@@ -1,1 +1,77 @@
 11/09/2026-17:33:58.320693  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/14/2026-09:50:32.603233  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-09:50:32.601651  [**] [1:2012811:7] ET DNS Query to a .tk domain - Likely Hostile [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-09:50:32.601651  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:52:29.824301  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:52:29.824800  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:52:29.824800  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:52:29.824301  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:52:35.370384  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:52:35.369882  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:54:30.880103  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:54:30.879681  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:54:30.880103  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:54:30.879681  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:55:24.593330  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/14/2026-17:55:24.592830  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:55:24.592830  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/14/2026-17:55:24.593330  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/15/2026-16:35:43.240559  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.109:20 -> 8.8.8.8:80
+11/15/2026-16:35:43.240059  [**] [1:2012811:7] ET DNS Query to a .tk domain - Likely Hostile [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 192.168.0.109:53 -> 8.8.8.8:53
+11/15/2026-16:35:43.240059  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.109:53 -> 8.8.8.8:53
+11/15/2026-18:59:08.535468  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.109:20 -> 8.8.8.8:80
+11/15/2026-18:59:08.535468  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.109:53 -> 8.8.8.8:53
+11/16/2026-16:50:07.385181  [**] [1:2012811:7] ET DNS Query to a .tk domain - Likely Hostile [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/16/2026-16:50:07.385181  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.107:53 -> 8.8.8.8:53
+11/16/2026-16:50:07.386181  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.107:20 -> 8.8.8.8:80
+11/17/2026-05:33:06.012667  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/17/2026-05:33:06.012168  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/21/2026-18:05:54.106401  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/21/2026-18:05:54.105901  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.102:53 -> 8.8.8.8:53
+11/21/2026-18:05:54.106401  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/21/2026-18:05:54.105901  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.102:53 -> 8.8.8.8:53
+11/21/2026-18:05:54.106401  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/21/2026-18:05:54.105901  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.102:53 -> 8.8.8.8:53
+11/21/2026-18:24:43.019895  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.102:53 -> 8.8.8.8:53
+11/21/2026-18:24:43.020394  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/21/2026-18:33:54.068613  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.102:20 -> 8.8.8.8:80
+11/21/2026-18:33:54.068113  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.102:53 -> 8.8.8.8:53
+11/23/2026-16:54:42.888913  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.104:20 -> 8.8.8.8:80
+11/23/2026-16:54:42.887910  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.104:53 -> 8.8.8.8:53
+11/23/2026-18:32:37.662023  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.104:20 -> 8.8.8.8:80
+11/23/2026-18:32:37.660508  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.104:53 -> 8.8.8.8:53
+11/24/2026-17:44:42.239040  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-17:44:42.237040  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:15:28.756392  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:15:28.756392  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:15:28.756895  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:16:23.174607  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:16:23.174112  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:16:23.174112  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:16:52.708822  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:16:52.707823  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:16:52.707823  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:16:52.708822  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:16:52.707823  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:16:52.707823  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:17:29.746771  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:17:29.746269  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:17:29.746269  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:19:07.178508  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:19:07.178006  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:19:07.178508  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:19:07.178006  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:21:41.622409  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:21:41.620900  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/24/2026-18:22:22.240211  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.108:20 -> 8.8.8.8:80
+11/24/2026-18:22:22.239710  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.108:53 -> 8.8.8.8:53
+11/25/2026-07:17:22.127744  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-07:17:22.126740  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-12:14:35.913086  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-12:14:35.912586  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-12:14:56.492426  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-12:14:56.493426  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-12:20:18.518642  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-12:20:18.518141  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-12:22:05.927789  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-12:22:05.927293  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
