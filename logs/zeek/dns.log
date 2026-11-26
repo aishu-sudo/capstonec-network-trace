@@ -3,8 +3,8 @@
 #empty_field	(empty)
 #unset_field	-
 #path	dns
-#open	2026-11-25-17-05-05
+#open	2026-11-25-19-18-50
 #fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	trans_id	rtt	query	qclass	qclass_name	qtype	qtype_name	rcode	rcode_name	AA	TC	RD	RA	Z	answers	TTLs	rejected	opcode	opcode_name
 #types	time	string	addr	port	addr	port	enum	count	interval	string	count	string	count	string	count	string	bool	bool	bool	bool	count	vector[string]	vector[interval]	bool	count	string
-1795626303.986066	CVIju03Co6W5r6dMl1	192.168.0.106	53	8.8.8.8	53	udp	0	-	www.betwins7.com	1	C_INTERNET	1	A	-	-	F	F	T	F	0	-	-	F	0	query
-#close	2026-11-25-17-05-05
+1795634329.442259	Cn2Dlx1S9A6m4zwXHj	192.168.0.106	53	8.8.8.8	53	udp	0	-	cutt.ly	1	C_INTERNET	1	A	-	-	F	F	T	F	0	-	-	F	0	query
+#close	2026-11-25-19-18-50

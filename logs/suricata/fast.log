@@ -79,3 +79,6 @@
 11/25/2026-16:48:54.822477  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
 11/25/2026-17:05:03.986566  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
 11/25/2026-17:05:03.986066  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-19:18:49.443260  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
+11/25/2026-19:18:49.442259  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/25/2026-19:18:49.442259  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
