@@ -1,585 +1,2577 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NetworkTrace — Investigation Dashboard</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetworkTrace — Threat Forensics & Investigation Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
          :root {
-            --bg: #0f1419;
-            --panel: #1a2029;
-            --border: #2a3340;
-            --text: #e6e9ef;
-            --muted: #8b95a5;
-            --red: #ff5c5c;
-            --yellow: #ffcc4d;
-            --green: #4dd98a;
-            --gray: #6b7684;
-            --accent: #4d9fff;
+            --bg-app: #0b0f17;
+            --bg-surface: #111827;
+            --bg-elevated: #161f30;
+            --bg-inset: #0d1320;
+            --bg-hover: #1c273d;
+            --border: #1f2b40;
+            --border-strong: #2d3d59;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.14);
+            --red: #f43f5e;
+            --red-soft: rgba(244, 63, 94, 0.14);
+            --yellow: #f59e0b;
+            --yellow-soft: rgba(245, 158, 11, 0.14);
+            --green: #10b981;
+            --green-soft: rgba(16, 185, 129, 0.14);
+            --purple: #8b5cf6;
+            --purple-soft: rgba(139, 92, 246, 0.14);
+            --gray-soft: rgba(100, 116, 139, 0.16);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+        }
+        
+        [data-theme="light"] {
+            --bg-app: #f4f6fa;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f8fafc;
+            --bg-inset: #f1f5f9;
+            --bg-hover: #eef2f7;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.10);
+            --red: #e11d48;
+            --red-soft: rgba(225, 29, 72, 0.10);
+            --yellow: #d97706;
+            --yellow-soft: rgba(217, 119, 6, 0.12);
+            --green: #059669;
+            --green-soft: rgba(5, 150, 105, 0.10);
+            --purple: #7c3aed;
+            --purple-soft: rgba(124, 58, 237, 0.10);
+            --gray-soft: rgba(100, 116, 139, 0.12);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
         }
         
         * {
             box-sizing: border-box;
         }
         
+        html,
         body {
             margin: 0;
-            font-family: -apple-system, Segoe UI, Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            padding: 0;
+            height: 100%;
+            font-family: var(--font-sans);
+            background: var(--bg-app);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Scrollbars */
+        
+         ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
         }
         
-        header {
-            padding: 20px 30px;
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 99px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        /* App Shell */
+        
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* Top Navigation Bar */
+        
+        .topbar {
+            height: 62px;
+            padding: 0 20px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+        }
+        
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+        
+        .brand-text h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        
+        .brand-text span {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        /* Quick Analyze Form */
+        
+        .analyze-bar {
+            flex: 1;
+            max-width: 560px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 4px 4px 4px 12px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        
+        .analyze-bar:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        
+        .analyze-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: var(--font-mono);
+            outline: none;
+            padding: 6px 8px;
+            min-width: 0;
+        }
+        
+        .analyze-bar input::placeholder {
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+        }
+        
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--green-soft);
+            color: var(--green);
+            border: 1px solid transparent;
+        }
+        
+        .status-pill.offline {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+        
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        /* Buttons */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        
+        .btn:hover:not(:disabled) {
+            background: var(--bg-hover);
+            border-color: var(--border-strong);
+        }
+        
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+        
+        .btn-danger-ghost {
+            background: transparent;
+            border-color: transparent;
+            color: var(--text-muted);
+            height: 26px;
+            width: 26px;
+            padding: 0;
+        }
+        
+        .btn-danger-ghost:hover:not(:disabled) {
+            background: var(--red-soft);
+            color: var(--red);
+            border-color: transparent;
+        }
+        
+        .btn-icon {
+            width: 34px;
+            padding: 0;
+        }
+        
+        .btn-sm {
+            height: 29px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+        /* KPI Strip */
+        
+        .kpi-strip {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 9px 20px;
+            background: var(--bg-inset);
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            flex-shrink: 0;
+            overflow-x: auto;
+        }
+        
+        .kpi-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        
+        .kpi-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .kpi-val {
+            font-weight: 700;
+            font-family: var(--font-mono);
+            font-size: 13px;
+        }
+        
+        .kpi-val.red {
+            color: var(--red);
+        }
+        
+        .kpi-val.yellow {
+            color: var(--yellow);
+        }
+        
+        .kpi-val.green {
+            color: var(--green);
+        }
+        /* Main Split Layout */
+        
+        .workspace {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            flex: 1;
+            min-height: 0;
+        }
+        /* Sidebar Queue */
+        
+        .sidebar {
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        
+        .sidebar-controls {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box svg {
+            position: absolute;
+            left: 10px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        
+        .search-box input {
+            width: 100%;
+            height: 34px;
+            padding: 0 10px 0 32px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-inset);
+            color: var(--text-primary);
+            font-size: 12.5px;
+            outline: none;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+        
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .pill {
+            flex: 1;
+            height: 27px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .pill:hover {
+            background: var(--bg-hover);
+        }
+        
+        .pill.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        .pill.active[data-risk="RED"] {
+            background: var(--red-soft);
+            border-color: var(--red);
+            color: var(--red);
+        }
+        
+        .pill.active[data-risk="YELLOW"] {
+            background: var(--yellow-soft);
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+        
+        .pill.active[data-risk="GREEN"] {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+        }
+        
+        .case-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .case-card {
+            position: relative;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        
+        .case-card.risk-RED {
+            border-left-color: var(--red);
+        }
+        
+        .case-card.risk-YELLOW {
+            border-left-color: var(--yellow);
+        }
+        
+        .case-card.risk-GREEN {
+            border-left-color: var(--green);
+        }
+        
+        .case-card:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-strong);
+        }
+        
+        .case-card.active {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+        
+        .case-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
+        .case-id {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .case-domain {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .case-url {
+            font-size: 11.5px;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        
+        .case-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        /* Badges */
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        
+        .badge-RED {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+        
+        .badge-YELLOW {
+            background: var(--yellow-soft);
+            color: var(--yellow);
+        }
+        
+        .badge-GREEN {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+        
+        .badge-BLUE {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        
+        .badge-PURPLE {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+        
+        .badge-GRAY {
+            background: var(--gray-soft);
+            color: var(--text-secondary);
+        }
+        
+        .conf-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .conf-Confirmed {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+        
+        .conf-Strongly {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        
+        .conf-Potentially {
+            background: var(--yellow-soft);
+            color: var(--yellow);
+        }
+        
+        .conf-Unknown {
+            background: var(--gray-soft);
+            color: var(--text-secondary);
+        }
+        /* Detail Workspace */
+        
+        .detail-pane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow-y: auto;
+            background: var(--bg-app);
+        }
+        
+        .empty-hero {
+            margin: auto;
+            text-align: center;
+            max-width: 420px;
+            padding: 40px 24px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-hero-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            margin: 0 auto 16px;
+        }
+        
+        .empty-hero h2 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+        
+        .empty-hero p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        /* Sticky Case Header */
+        
+        .case-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 26px 0;
+        }
+        
+        .case-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        
+        .case-title-block {
+            min-width: 0;
+            flex: 1;
+        }
+        
+        .case-title-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        
+        .case-title-block h2 {
+            margin: 0;
+            font-size: 17px;
+            font-family: var(--font-mono);
+            word-break: break-all;
+            line-height: 1.35;
+        }
+        
+        .url-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .case-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        /* Tabs */
+        
+        .tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+        
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent);
+        }
+        
+        .tab-btn.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px 2px 0 0;
+        }
+        
+        .tab-count {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            padding: 1px 6px;
+            border-radius: 99px;
+            background: var(--bg-inset);
+            color: var(--text-secondary);
+        }
+        
+        .tab-btn.active .tab-count {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        /* Tab Content Container */
+        
+        .tab-body {
+            padding: 22px 26px 40px;
+            max-width: 1280px;
+            width: 100%;
+        }
+        /* Cards & Grids */
+        
+        .scorecard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .score-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .score-card-label {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .score-card-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .grid-2 .card {
+            margin-bottom: 0;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-title {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        /* Key-Value List */
+        
+        .kv-list {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .kv-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        
+        .kv-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .kv-row:first-child {
+            padding-top: 0;
+        }
+        
+        .kv-key {
+            width: 150px;
+            flex-shrink: 0;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 12.5px;
+        }
+        
+        .kv-val {
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
+            color: var(--text-primary);
+        }
+        
+        .mono {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+        }
+        /* Chip List for DNS / SANs */
+        
+        .chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+        /* Tables */
+        
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-inset);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        
+        th {
+            text-align: left;
+            padding: 9px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        /* Visual Traceroute Hop Pipeline */
+        
+        .hop-pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 8px 4px;
+        }
+        
+        .hop-node {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .hop-rail {
+            width: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .hop-node:not(:last-child) .hop-rail::after {
+            content: "";
+            position: absolute;
+            top: 26px;
+            bottom: -18px;
+            width: 2px;
+            background: var(--border-strong);
+        }
+        
+        .hop-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--bg-elevated);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            z-index: 1;
+        }
+        
+        .hop-circle.lan {
+            border-color: var(--green);
+            color: var(--green);
+        }
+        
+        .hop-circle.dest {
+            border-color: var(--red);
+            color: var(--red);
+            background: var(--red-soft);
+        }
+        
+        .hop-circle.gap {
+            border-style: dashed;
+            border-color: var(--text-muted);
+            color: var(--text-muted);
+        }
+        
+        .hop-card {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 14px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+        
+        .hop-card.gap-card {
+            background: transparent;
+            border-style: dashed;
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 6px 14px;
+        }
+        /* Form Elements */
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-inset);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: var(--font-sans);
+            outline: none;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 82px;
+        }
+        /* Attribution Info Banner */
+        
+        .info-banner {
+            display: flex;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: var(--radius-md);
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        /* Modal */
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+        
+        .modal-backdrop.open {
+            display: flex;
+        }
+        
+        .modal {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 16px 20px;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         
-        header h1 {
-            font-size: 20px;
+        .modal-header h3 {
             margin: 0;
+            font-size: 15px;
         }
         
-        header .sub {
-            color: var(--muted);
-            font-size: 13px;
+        .modal-body {
+            padding: 18px 20px;
         }
         
-        .layout {
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            height: calc(100vh - 73px);
+        .modal-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            background: var(--bg-inset);
+        }
+        /* Toasts */
+        
+        .toast-stack {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 200;
+            max-width: 380px;
         }
         
-        .list-panel {
-            border-right: 1px solid var(--border);
-            overflow-y: auto;
-            padding: 10px;
+        .toast {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            box-shadow: var(--shadow-md);
+            font-size: 12.5px;
+            color: var(--text-primary);
+            animation: slideIn 0.2s ease;
         }
         
-        .inv-card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: border-color 0.15s;
+        .toast.success {
+            border-left-color: var(--green);
         }
         
-        .inv-card:hover {
-            border-color: var(--accent);
+        .toast.error {
+            border-left-color: var(--red);
         }
         
-        .inv-card.active {
-            border-color: var(--accent);
-            background: #1f2938;
+        .toast.warn {
+            border-left-color: var(--yellow);
         }
         
-        .inv-card .url {
-            font-size: 13px;
-            word-break: break-all;
-            margin-bottom: 6px;
+        @keyframes slideIn {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
+        /* Spinner */
         
-        .badge {
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
             display: inline-block;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
         }
         
-        .badge-RED {
-            background: rgba(255, 92, 92, 0.15);
-            color: var(--red);
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Responsive */
+        
+        @media (max-width: 1024px) {
+            .workspace {
+                grid-template-columns: 290px 1fr;
+            }
+            .scorecard-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
         }
         
-        .badge-YELLOW {
-            background: rgba(255, 204, 77, 0.15);
-            color: var(--yellow);
-        }
-        
-        .badge-GREEN {
-            background: rgba(77, 217, 138, 0.15);
-            color: var(--green);
-        }
-        
-        .inv-card .ts {
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 6px;
-        }
-        
-        .detail-panel {
-            padding: 30px;
-            overflow-y: auto;
-        }
-        
-        .empty-state {
-            color: var(--muted);
-            text-align: center;
-            margin-top: 100px;
-            font-size: 14px;
-        }
-        
-        .section {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 18px 22px;
-            margin-bottom: 16px;
-        }
-        
-        .section h3 {
-            margin: 0 0 12px 0;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--accent);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .conf {
-            font-size: 11px;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-weight: 600;
-            text-transform: none;
-            letter-spacing: 0;
-        }
-        
-        .conf-Confirmed {
-            background: rgba(77, 217, 138, 0.15);
-            color: var(--green);
-        }
-        
-        .conf-Strongly {
-            background: rgba(77, 159, 255, 0.15);
-            color: var(--accent);
-        }
-        
-        .conf-Potentially {
-            background: rgba(255, 204, 77, 0.15);
-            color: var(--yellow);
-        }
-        
-        .conf-Unknown {
-            background: rgba(107, 118, 132, 0.15);
-            color: var(--gray);
-        }
-        
-        .row {
-            display: flex;
-            padding: 6px 0;
-            font-size: 13px;
-            border-bottom: 1px solid #222a35;
-        }
-        
-        .row:last-child {
-            border-bottom: none;
-        }
-        
-        .row .label {
-            color: var(--muted);
-            width: 160px;
-            flex-shrink: 0;
-        }
-        
-        .row .val {
-            word-break: break-word;
-        }
-        
-        .evidence-item {
-            background: #11161d;
-            border-radius: 6px;
-            padding: 8px 12px;
-            margin: 6px 0;
-            font-size: 12px;
-            font-family: 'SF Mono', Consolas, monospace;
-            color: #c5cad3;
-        }
-        
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 20px;
-        }
-        
-        .header-top h2 {
-            margin: 0;
-            font-size: 18px;
-            word-break: break-all;
-            max-width: 700px;
-        }
-        
-        .refresh-btn {
-            background: var(--accent);
-            border: none;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        
-        .refresh-btn:hover {
-            opacity: 0.85;
-        }
-        
-        .loading {
-            color: var(--muted);
-            padding: 20px;
+        @media (max-width: 768px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                max-height: 38vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .analyze-bar {
+                display: none;
+            }
         }
     </style>
 </head>
 
 <body>
+    <div class="app-shell">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="2.5"/>
+          </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>NetworkTrace</h1>
+                    <span>Threat Forensics Console</span>
+                </div>
+            </div>
 
-    <header>
-        <div>
-            <h1>NetworkTrace Investigation Dashboard</h1>
+            <!-- Quick Live Domain / URL Analyzer -->
+            <form class="analyze-bar" id="analyze-form" onsubmit="handleQuickAnalyze(event)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted); flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+                <input id="analyze-input" type="text" placeholder="Analyze URL or domain (e.g. https://example.com)..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm" id="analyze-btn">Analyze Now</button>
+            </form>
 
+            <div class="topbar-actions">
+                <span class="status-pill" id="api-status"><span class="status-dot"></span>API Connected</span>
+                <button class="btn" onclick="openNewModal()" title="Log manual detection event">+ New Case</button>
+                <button class="btn btn-icon" onclick="loadInvestigations(true)" title="Refresh queue (R)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+                <button class="btn btn-icon" onclick="toggleTheme()" id="theme-btn" title="Toggle light/dark theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+            </div>
+        </header>
+
+        <!-- KPI Summary Ribbon -->
+        <div class="kpi-strip">
+            <div class="kpi-item"><span class="kpi-label">Total Investigations</span><span class="kpi-val" id="kpi-total">0</span></div>
+            <div class="kpi-item"><span class="kpi-label">High Risk (RED)</span><span class="kpi-val red" id="kpi-red">0</span></div>
+            <div class="kpi-item"><span class="kpi-label">Suspicious (YELLOW)</span><span class="kpi-val yellow" id="kpi-yellow">0</span></div>
+            <div class="kpi-item"><span class="kpi-label">Low / Safe (GREEN)</span><span class="kpi-val green" id="kpi-green">0</span></div>
+            <div class="kpi-item" style="margin-left:auto; color:var(--text-muted); font-size:11.5px;">
+                Shortcuts: <span class="mono" style="margin:0 4px;">/</span> search &middot; <span class="mono" style="margin:0 4px;">R</span> refresh
+            </div>
         </div>
-        <button class="refresh-btn" onclick="loadInvestigations()">Refresh</button>
-    </header>
 
-    <div class="layout">
-        <div class="list-panel" id="list-panel">
-            <div class="loading">Loading investigations…</div>
-        </div>
-        <div class="detail-panel" id="detail-panel">
-            <div class="empty-state">Select an investigation from the left to view its full correlation report.</div>
+        <!-- Main Split Workspace -->
+        <div class="workspace">
+            <!-- Left Queue Panel -->
+            <aside class="sidebar">
+                <div class="sidebar-controls">
+                    <div class="search-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+                        <input id="queue-search" type="text" placeholder="Filter by URL, domain, or #ID..." oninput="renderQueue()" />
+                    </div>
+                    <div class="filter-pills">
+                        <button class="pill active" data-risk="ALL" onclick="setRiskFilter('ALL')">All</button>
+                        <button class="pill" data-risk="RED" onclick="setRiskFilter('RED')">Red</button>
+                        <button class="pill" data-risk="YELLOW" onclick="setRiskFilter('YELLOW')">Yellow</button>
+                        <button class="pill" data-risk="GREEN" onclick="setRiskFilter('GREEN')">Green</button>
+                    </div>
+                </div>
+                <div class="case-list" id="case-list">
+                    <div style="padding:24px; text-align:center; color:var(--text-muted); font-size:13px;">Loading investigations...</div>
+                </div>
+            </aside>
+
+            <!-- Right Detail Panel -->
+            <main class="detail-pane" id="detail-pane">
+                <div class="empty-hero">
+                    <div class="empty-hero-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+                    </div>
+                    <h2>Select an Investigation</h2>
+                    <p>Choose a case from the left queue to inspect correlated Zeek/Suricata telemetry, traceroute hops, and infrastructure OSINT, or paste a URL in the top bar to start a live analysis.</p>
+                </div>
+            </main>
         </div>
     </div>
 
+    <!-- Manual Case Intake Modal -->
+    <div class="modal-backdrop" id="new-case-modal" onclick="if(event.target===this) closeNewModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Log Manual Detection Event</h3>
+                <button class="btn btn-danger-ghost" onclick="closeNewModal()">&#10005;</button>
+            </div>
+            <form onsubmit="submitNewCase(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="new-url">Target URL *</label>
+                        <input id="new-url" class="form-control mono" required placeholder="https://suspicious-site.example/login" />
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="new-risk">Risk Level</label>
+                            <select id="new-risk" class="form-control">
+                <option value="RED">RED (High Risk)</option>
+                <option value="YELLOW" selected>YELLOW (Suspicious)</option>
+                <option value="GREEN">GREEN (Low / Benign)</option>
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-event-id">Event ID (optional)</label>
+                            <input id="new-event-id" class="form-control mono" placeholder="Auto-generated" />
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="new-hostname">Source Hostname (optional)</label>
+                            <input id="new-hostname" class="form-control" placeholder="WORKSTATION-01" />
+                        </div>
+                        <div class="form-group">
+                            <label for="new-ip">Source Device IP (optional)</label>
+                            <input id="new-ip" class="form-control mono" placeholder="192.168.1.50" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeNewModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="new-case-submit">Create Investigation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-stack" id="toast-stack"></div>
+
     <script>
         const API = window.location.origin;
-        let activeId = null;
 
-        function badgeClass(risk) {
-            return "badge badge-" + (risk || "GREEN");
+        const state = {
+            investigations: [],
+            riskFilter: "ALL",
+            activeId: null,
+            activeReport: null,
+            activeTab: "overview",
+            groupAlerts: true,
+            alertSearch: "",
+            zeekFilter: "ALL",
+            zeekSearch: ""
+        };
+
+        // ---------------- Utilities ----------------
+
+        function esc(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
-        function confClass(conf) {
-            if (!conf) return "conf conf-Unknown";
-            const key = conf.split(" ")[0]; // "Confirmed", "Strongly", "Potentially", "Unknown"
-            return "conf conf-" + key;
-        }
-
-        async function loadInvestigations() {
-            const panel = document.getElementById("list-panel");
-            panel.innerHTML = '<div class="loading">Loading…</div>';
+        function extractDomain(url) {
+            if (!url) return "unknown";
             try {
-                const res = await fetch(`${API}/investigations`);
-                const data = await res.json();
-                if (!data.length) {
-                    panel.innerHTML = '<div class="empty-state">No investigations yet.</div>';
-                    return;
-                }
-                panel.innerHTML = "";
-                data.forEach(inv => {
-                    const card = document.createElement("div");
-                    card.className = "inv-card" + (inv.id === activeId ? " active" : "");
-                    card.onclick = () => loadReport(inv.id);
-                    card.innerHTML = `
-  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-    <span class="${badgeClass(inv.risk_level)}">${inv.risk_level}</span>
-    <button onclick="deleteInvestigation(event, ${inv.id})" style="background:none;border:none;color:#8b95a5;cursor:pointer;font-size:14px;padding:0;">✕</button>
-  </div>
-  <div class="url">${inv.url}</div>
-  <div class="ts">#${inv.id} · ${formatDate(inv.detected_at)}</div>
-`;
-                    panel.appendChild(card);
-                });
-            } catch (e) {
-                panel.innerHTML = '<div class="empty-state">Could not reach NetworkTrace API.</div>';
+                const u = url.includes("://") ? new URL(url) : new URL("http://" + url);
+                return u.hostname;
+            } catch {
+                return url.split("/")[0];
             }
         }
 
-        async function loadReport(id) {
-            activeId = id;
-            loadInvestigations(); // re-render to highlight active card
-            const panel = document.getElementById("detail-panel");
-            panel.innerHTML = '<div class="loading">Loading investigation #' + id + '…</div>';
+        function defangUrl(url) {
+            if (!url) return "";
+            return url.replace(/^http/i, "hxxp").replace(/\./g, "[.]");
+        }
+
+        function formatDate(val) {
+            if (!val) return "N/A";
+            try {
+                // Handle Zeek Unix float timestamps (e.g. "1794028518.435630")
+                if (/^\d{10}(\.\d+)?$/.test(String(val).trim())) {
+                    const d = new Date(parseFloat(val) * 1000);
+                    return d.toLocaleString(undefined, {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
+                    });
+                }
+                const s = String(val);
+                const hasTz = s.endsWith("Z") || /[+-]\d{2}:?\d{2}$/.test(s);
+                const d = new Date(hasTz ? s : s + "Z");
+                if (isNaN(d.getTime())) return s;
+                return d.toLocaleString(undefined, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                });
+            } catch {
+                return String(val);
+            }
+        }
+
+        function relativeTime(val) {
+            if (!val) return "";
+            const s = String(val);
+            const hasTz = s.endsWith("Z") || /[+-]\d{2}:?\d{2}$/.test(s);
+            const d = new Date(hasTz ? s : s + "Z");
+            if (isNaN(d.getTime())) return "";
+            const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+            if (diffSec < 0) return formatDate(val);
+            if (diffSec < 60) return `${diffSec}s ago`;
+            if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+            if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+            return `${Math.floor(diffSec / 86400)}d ago`;
+        }
+
+        function cleanWhoisDate(raw) {
+            if (!raw) return "N/A";
+            const s = String(raw);
+            // Extract Python datetime.datetime(Y, M, D, H, m, s) reprs cleanly
+            const match = s.match(/datetime\.datetime\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+),\s*(\d+))?/);
+            if (match) {
+                const d = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3], +(match[4] || 0), +(match[5] || 0)));
+                return d.toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric"
+                });
+            }
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                return parsed.toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric"
+                });
+            }
+            return s;
+        }
+
+        function isPrivateIp(ip) {
+            if (!ip) return false;
+            return (
+                ip.startsWith("10.") ||
+                ip.startsWith("192.168.") ||
+                ip.startsWith("127.") ||
+                /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip) ||
+                /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(ip)
+            );
+        }
+
+        function confClass(conf) {
+            if (!conf) return "conf-pill conf-Unknown";
+            const first = conf.split(" ")[0];
+            return "conf-pill conf-" + (["Confirmed", "Strongly", "Potentially", "Unknown"].includes(first) ? first : "Unknown");
+        }
+
+        function severityBadge(sev) {
+            const n = Number(sev);
+            if (n === 1) return `<span class="badge badge-RED">Sev 1 &middot; High</span>`;
+            if (n === 2) return `<span class="badge badge-YELLOW">Sev 2 &middot; Med</span>`;
+            if (n === 3) return `<span class="badge badge-BLUE">Sev 3 &middot; Low</span>`;
+            return `<span class="badge badge-GRAY">Sev ${esc(sev ?? "?")}</span>`;
+        }
+
+        function toast(msg, type = "info") {
+            const stack = document.getElementById("toast-stack");
+            const el = document.createElement("div");
+            el.className = `toast ${type}`;
+            el.textContent = msg;
+            stack.appendChild(el);
+            setTimeout(() => el.remove(), 4200);
+        }
+
+        async function copyText(text, label = "Copied to clipboard") {
+            try {
+                await navigator.clipboard.writeText(text);
+                toast(label, "success");
+            } catch {
+                toast("Clipboard access blocked by browser", "warn");
+            }
+        }
+
+        // ---------------- Theme ----------------
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            html.setAttribute("data-theme", next);
+            localStorage.setItem("nt_theme", next);
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem("nt_theme");
+            if (saved === "light" || saved === "dark") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        })();
+
+        // ---------------- Data Loading ----------------
+
+        async function loadInvestigations(showToast = false) {
+            const statusEl = document.getElementById("api-status");
+            try {
+                const res = await fetch(`${API}/investigations`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                state.investigations = await res.json();
+
+                statusEl.className = "status-pill";
+                statusEl.innerHTML = `<span class="status-dot"></span>API Connected`;
+
+                updateKPIs();
+                renderQueue();
+                if (showToast) toast("Investigation queue refreshed", "success");
+            } catch (err) {
+                statusEl.className = "status-pill offline";
+                statusEl.innerHTML = `<span class="status-dot"></span>API Offline`;
+                document.getElementById("case-list").innerHTML =
+                    `<div style="padding:28px 16px; text-align:center; color:var(--red); font-size:13px;">Could not reach NetworkTrace API at ${esc(API)}.</div>`;
+            }
+        }
+
+        function updateKPIs() {
+            const list = state.investigations;
+            document.getElementById("kpi-total").textContent = list.length;
+            document.getElementById("kpi-red").textContent = list.filter(i => i.risk_level === "RED").length;
+            document.getElementById("kpi-yellow").textContent = list.filter(i => i.risk_level === "YELLOW").length;
+            document.getElementById("kpi-green").textContent = list.filter(i => i.risk_level === "GREEN").length;
+        }
+
+        function setRiskFilter(risk) {
+            state.riskFilter = risk;
+            document.querySelectorAll(".filter-pills .pill").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.risk === risk);
+            });
+            renderQueue();
+        }
+
+        function renderQueue() {
+            const listEl = document.getElementById("case-list");
+            const q = (document.getElementById("queue-search").value || "").trim().toLowerCase();
+
+            const filtered = state.investigations.filter(inv => {
+                if (state.riskFilter !== "ALL" && inv.risk_level !== state.riskFilter) return false;
+                if (!q) return true;
+                return (
+                    String(inv.id).includes(q) ||
+                    (inv.url || "").toLowerCase().includes(q) ||
+                    (inv.event_id || "").toLowerCase().includes(q) ||
+                    (inv.device_hostname || "").toLowerCase().includes(q)
+                );
+            });
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div style="padding:36px 16px; text-align:center; color:var(--text-muted); font-size:13px;">No matching investigations.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(inv => {
+                const risk = inv.risk_level || "GREEN";
+                const domain = extractDomain(inv.url);
+                const active = inv.id === state.activeId ? " active" : "";
+                return `
+          <div class="case-card risk-${esc(risk)}${active}" onclick="loadReport(${inv.id})">
+            <div class="case-card-top">
+              <div style="display:flex; align-items:center; gap:7px;">
+                <span class="badge badge-${esc(risk)}">${esc(risk)}</span>
+                <span class="case-id">#${inv.id}</span>
+              </div>
+              <button class="btn btn-danger-ghost" title="Delete case #${inv.id}" onclick="deleteInvestigation(event, ${inv.id})">&#10005;</button>
+            </div>
+            <div class="case-domain" title="${esc(domain)}">${esc(domain)}</div>
+            <div class="case-url" title="${esc(inv.url)}">${esc(inv.url)}</div>
+            <div class="case-meta">
+              <span>${esc(inv.device_hostname || "web / sensor")}</span>
+              <span title="${esc(formatDate(inv.detected_at))}">${esc(relativeTime(inv.detected_at) || formatDate(inv.detected_at))}</span>
+            </div>
+          </div>
+        `;
+            }).join("");
+        }
+
+        async function loadReport(id, keepTab = false) {
+            state.activeId = id;
+            if (!keepTab) state.activeTab = "overview";
+            renderQueue();
+
+            const pane = document.getElementById("detail-pane");
+            pane.innerHTML = `<div class="empty-hero"><span class="spinner" style="width:24px;height:24px;color:var(--accent);"></span><p style="margin-top:12px;">Loading correlation report #${id}...</p></div>`;
 
             try {
                 const res = await fetch(`${API}/full-report/${id}`);
-                const r = await res.json();
-
-                if (r.error) {
-                    panel.innerHTML = `<div class="empty-state">${r.error}</div>`;
+                const data = await res.json();
+                if (data.error) {
+                    pane.innerHTML = `<div class="empty-hero"><h2>Not Found</h2><p>${esc(data.error)}</p></div>`;
                     return;
                 }
+                state.activeReport = data;
+                renderDetail();
+            } catch (err) {
+                pane.innerHTML = `<div class="empty-hero"><h2>Failed to Load Report</h2><p>${esc(err.message)}</p></div>`;
+            }
+        }
 
-                let html = `
-      <div class="header-top">
-  <h2>${r.url}</h2>
-  <div style="display:flex; gap:10px; align-items:center;">
-    <button class="refresh-btn" onclick="investigateFull(${r.investigation_id})">🔍 Investigate Full</button>
-    <button class="refresh-btn" onclick="investigateNetwork(${r.investigation_id})">🌐 Run Network Analysis</button>
-    <button class="refresh-btn" onclick="downloadReportPDF(${r.investigation_id})">📄 Download PDF</button>
-    <span class="${badgeClass(r.phishguard_verdict.risk_level)}">${r.phishguard_verdict.risk_level}</span>
-</div>
-</div>
+        function setTab(tab) {
+            state.activeTab = tab;
+            renderDetail();
+        }
 
-      <div class="section">
-        <h3>1. PhishGuard Detection <span class="${confClass(r.phishguard_verdict.confidence)}">${r.phishguard_verdict.confidence}</span></h3>
-        <div class="row"><div class="label">Risk Level</div><div class="val">${r.phishguard_verdict.risk_level}</div></div>
-        <div class="row"><div class="label">Detected At</div><div class="val">${formatDate(r.phishguard_verdict.detected_at)}</div></div>
-      </div>
+        // ---------------- Detail Workspace Rendering ----------------
 
-      <div class="section">
-        <h3>2. Network Evidence (Zeek / Suricata / Wazuh) <span class="${confClass(r.network_evidence.confidence)}">${r.network_evidence.confidence}</span></h3>
-        <div class="row"><div class="label">Zeek Records</div><div class="val">${r.network_evidence.zeek.length}</div></div>
-    `;
-                r.network_evidence.zeek.forEach(z => {
-                    html += `<div class="evidence-item">[${z.log_type}] ${z.src_ip || "-"} → ${z.dest_ip || "-"}:${z.dest_port || "-"} ${z.query ? "query=" + z.query : ""} ${z.host ? "host=" + z.host : ""}</div>`;
-                });
-                html += `<div class="row"><div class="label">Wazuh/Suricata Alerts</div><div class="val">${r.network_evidence.wazuh_suricata.length}</div></div>`;
-                r.network_evidence.wazuh_suricata.forEach(w => {
-                    html += `<div class="evidence-item">[${w.signature}] severity=${w.severity} ${w.src_ip} → ${w.dest_ip}:${w.dest_port}</div>`;
-                });
-                html += `</div>`;
+        function renderDetail() {
+            const r = state.activeReport;
+            if (!r) return;
 
-                html += `
-      <div class="section">
-        <h3>3. Source Device Trace <span class="${confClass(r.source_trace.confidence)}">${r.source_trace.confidence}</span></h3>
-    `;
-                if (r.source_trace.latest_trace) {
-                    const t = r.source_trace.latest_trace;
-                    html += `
-        <div class="row"><div class="label">Device</div><div class="val">${t.device_hostname} (${t.device_ip})</div></div>
-        <div class="row"><div class="label">Destination</div><div class="val">${t.destination}</div></div>
-        <div class="row"><div class="label">Hops Found</div><div class="val">${(t.hops || []).length}</div></div>
-      `;
-                    (t.hops || []).forEach(h => {
-                        html += `<div class="evidence-item">Hop ${h.hop_number}: ${h.hop_ip}</div>`;
-                    });
-                } else {
-                    html += `<div class="row"><div class="label">Status</div><div class="val">No trace recorded</div></div>`;
-                }
-                html += `</div>`;
+            const pane = document.getElementById("detail-pane");
+            const risk = r.phishguard_verdict ?.risk_level || "GREEN";
+            const zeekCount = (r.network_evidence ?.zeek || []).length;
+            const alertCount = (r.network_evidence ?.wazuh_suricata || []).length;
+            const hopCount = (r.source_trace ?.latest_trace ?.hops || []).length;
+            const hasInfra = Boolean(r.infrastructure ?.details);
+            const hasOrigin = Boolean(r.url_origin ?.self_reported);
 
-                html += `
-      <div class="section">
-        <h3>4. Infrastructure Intelligence <span class="${confClass(r.infrastructure.confidence)}">${r.infrastructure.confidence}</span></h3>
-    `;
-                if (r.infrastructure.details) {
-                    const d = r.infrastructure.details;
-                    const dns = d.dns_json || {};
-                    const whois = d.whois_json || {};
-                    const asn = d.asn_json || {};
-                    const tls = d.tls_json || {};
-                    html += `
-        <div class="row"><div class="label">IP</div><div class="val">${d.ip || "N/A"}</div></div>
-        <div class="row"><div class="label">DNS A Records</div><div class="val">${JSON.stringify(dns.A || [])}</div></div>
-        <div class="row"><div class="label">DNS NS Records</div><div class="val">${JSON.stringify(dns.NS || [])}</div></div>
-        <div class="row"><div class="label">Registrar</div><div class="val">${whois.error ? "No record found" : (whois.registrar || "N/A")}</div></div>
-        <div class="row"><div class="label">ASN / Hosting</div><div class="val">${asn.error ? "No data (no resolvable IP)" : `${asn.asn} — ${asn.asn_description}`}</div></div>
-        <div class="row"><div class="label">Country</div><div class="val">${asn.country || "N/A"}</div></div>
-        <div class="row"><div class="label">TLS Issuer</div><div class="val">${tls.error ? "No certificate retrieved" : JSON.stringify(tls.issuer)}</div></div>
-      `;
-    } else {
-      html += `<div class="row"><div class="label">Status</div><div class="val">No infrastructure data recorded</div></div>`;
-    }
-    html += `</div>`;
+            pane.innerHTML = `
+        <div class="case-header">
+          <div class="case-header-row">
+            <div class="case-title-block">
+              <div class="case-title-top">
+                <span class="badge badge-${esc(risk)}">${esc(risk)} RISK</span>
+                <span class="badge badge-GRAY">CASE #${r.investigation_id}</span>
+                <span class="badge badge-BLUE">${esc(r.domain || extractDomain(r.url))}</span>
+              </div>
+              <h2>${esc(r.url)}</h2>
+              <div class="url-tools">
+                <button class="btn btn-sm" onclick="copyText(state.activeReport.url, 'URL copied')">Copy URL</button>
+                <button class="btn btn-sm" onclick="copyText(defangUrl(state.activeReport.url), 'Defanged URL copied')">Copy Defanged</button>
+                <span style="font-size:12px; color:var(--text-muted);">Detected ${esc(formatDate(r.phishguard_verdict?.detected_at))}</span>
+              </div>
+            </div>
 
-    html += `
-      <div class="section">
-        <h3>5. Attacker Attribution</h3>
-        <div class="row"><div class="label">Status</div><div class="val">${r.attacker_attribution.status}</div></div>
-        <div class="row"><div class="label">Reasoning</div><div class="val">${r.attacker_attribution.reason}</div></div>
-      </div>
-    `;
+            <div class="case-actions">
+              <button class="btn btn-primary" id="btn-infra" onclick="runInvestigateFull(${r.investigation_id})">Run Infra &amp; Trace</button>
+              <button class="btn" id="btn-net" onclick="runInvestigateNetwork(${r.investigation_id})">Run Zeek / Suricata</button>
+              <button class="btn" onclick="exportJSON()" title="Download raw JSON">JSON</button>
+              <button class="btn" onclick="downloadReportPDF(${r.investigation_id})" title="Print or save PDF report">PDF Report</button>
+            </div>
+          </div>
 
-    panel.innerHTML = html;
-  } catch (e) {
-    panel.innerHTML = '<div class="empty-state">Failed to load report.</div>';
-  }
-}
-async function investigateFull(id) {
-  const btn = event.target;
-  btn.disabled = true;
-  btn.textContent = "Investigating…";
-  try {
-    await fetch(`${API}/investigate-full/${id}`, { method: "POST" });
-    await loadReport(id); // reload to show new data
-  } catch (e) {
-    alert("Investigation failed: " + e);
-  }
-}
-async function investigateNetwork(id) {
-  const btn = event.target;
-  btn.disabled = true;
-  btn.textContent = "Running Zeek/Suricata/Wazuh…";
-  try {
-    const resp = await fetch(`${API}/investigate-network/${id}`, { method: "POST" });
-    const data = await resp.json();
-    console.log(data);
-    await loadReport(id);
-  } catch (e) {
-    alert("Network analysis failed: " + e);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "🌐 Run Network Analysis";
-  }
-}
-async function downloadReportPDF(id) {
-  const res = await fetch(`${API}/full-report/${id}`);
-  const r = await res.json();
-
-  const win = window.open("", "_blank");
-  const genDate = new Date().toISOString();
-
-  function section(title, confidence, bodyHtml) {
-    return `
-      <div style="border:1px solid #ccc; border-radius:8px; padding:16px 20px; margin-bottom:14px; page-break-inside:avoid;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin:0; color:#1a4d8f;">${title}</h3>
-          ${confidence ? `<span style="font-size:11px; padding:3px 10px; border-radius:12px; background:#eef; color:#1a4d8f; font-weight:600;">${confidence}</span>` : ""}
+          <div class="tabs">
+            <button class="tab-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="setTab('overview')">Overview</button>
+            <button class="tab-btn ${state.activeTab === 'network' ? 'active' : ''}" onclick="setTab('network')">
+              Network Evidence <span class="tab-count">${zeekCount + alertCount}</span>
+            </button>
+            <button class="tab-btn ${state.activeTab === 'trace' ? 'active' : ''}" onclick="setTab('trace')">
+              Source Route <span class="tab-count">${hopCount} hops</span>
+            </button>
+            <button class="tab-btn ${state.activeTab === 'infra' ? 'active' : ''}" onclick="setTab('infra')">
+              Infrastructure Intel <span class="tab-count">${hasInfra ? 'Ready' : 'None'}</span>
+            </button>
+            <button class="tab-btn ${state.activeTab === 'origin' ? 'active' : ''}" onclick="setTab('origin')">
+              URL Origin <span class="tab-count">${hasOrigin ? 'Logged' : 'Unset'}</span>
+            </button>
+          </div>
         </div>
-        ${bodyHtml}
-      </div>`;
-  }
 
-  function row(label, val) {
-    return `<div style="display:flex; padding:4px 0; font-size:13px; border-bottom:1px solid #eee;">
-      <div style="width:160px; color:#666;">${label}</div>
-      <div style="flex:1; word-break:break-word;">${val}</div>
-    </div>`;
-  }
+        <div class="tab-body">
+          ${renderActiveTab(r)}
+        </div>
+      `;
+        }
 
-  let zeekHtml = (r.network_evidence.zeek || []).map(z =>
-    `<div style="font-family:monospace; font-size:11px; background:#f5f5f5; padding:6px 10px; margin:4px 0; border-radius:4px;">
-      [${z.log_type}] ${z.src_ip || "-"} → ${z.dest_ip || "-"}:${z.dest_port || "-"} ${z.query ? "query=" + z.query : ""} ${z.host ? "host=" + z.host : ""}
-    </div>`).join("");
+        function renderActiveTab(r) {
+            switch (state.activeTab) {
+                case "network":
+                    return renderNetworkTab(r);
+                case "trace":
+                    return renderTraceTab(r);
+                case "infra":
+                    return renderInfraTab(r);
+                case "origin":
+                    return renderOriginTab(r);
+                default:
+                    return renderOverviewTab(r);
+            }
+        }
 
-  let wazuhHtml = (r.network_evidence.wazuh_suricata || []).map(w =>
-    `<div style="font-family:monospace; font-size:11px; background:#f5f5f5; padding:6px 10px; margin:4px 0; border-radius:4px;">
-      [${w.signature}] severity=${w.severity} ${w.src_ip} → ${w.dest_ip}:${w.dest_port}
-    </div>`).join("");
 
-  let sourceBody = "";
-  if (r.source_trace.latest_trace) {
-    const t = r.source_trace.latest_trace;
-    sourceBody = row("Device", `${t.device_hostname} (${t.device_ip})`) +
-      (t.public_ip ? row("Public IP", t.public_ip) : "") +
-      row("Destination", t.destination) +
-      row("Hops Found", (t.hops || []).length);
-  } else {
-    sourceBody = row("Status", "No trace recorded");
-  }
 
-  let infraBody = "";
-  if (r.infrastructure.details) {
-    const d = r.infrastructure.details;
-    const dns = d.dns_json || {};
-    const whois = d.whois_json || {};
-    const asn = d.asn_json || {};
-    const tls = d.tls_json || {};
-    const geo = d.geo_json || {};
-    infraBody = row("IP", d.ip || "N/A") +
-      row("DNS A Records", JSON.stringify(dns.A || [])) +
-      row("Registrar", whois.error ? "No record found" : (whois.registrar || "N/A")) +
-      row("ASN / Hosting", asn.error ? "No data" : `${asn.asn} — ${asn.asn_description}`) +
-      row("Country", asn.country || geo.country || "N/A") +
-      row("City", geo.city || "N/A") +
-      row("TLS Issuer", tls.error ? "No certificate retrieved" : JSON.stringify(tls.issuer));
-  } else {
-    infraBody = row("Status", "No infrastructure data recorded");
-  }
+        function renderOverviewTab(r) {
+            const infra = r.infrastructure ?.details;
+            const asn = infra ?.asn_json || {};
+            const geo = infra ?.geo_json || {};
+            const whois = infra ?.whois_json || {};
+            const tls = infra ?.tls_json || {};
+            const trace = r.source_trace ?.latest_trace;
+            const origin = r.url_origin ?.self_reported;
+            const zeekCount = (r.network_evidence ?.zeek || []).length;
+            const alertCount = (r.network_evidence ?.wazuh_suricata || []).length;
 
-  let originBody = "";
-  if (r.url_origin && r.url_origin.self_reported) {
-    const o = r.url_origin.self_reported;
-    originBody = row("Source App", o.source_app) + row("Notes", o.notes || "-");
-  } else {
-    originBody = row("Status", "Not provided by user");
-  }
+            const geoText = geo && !geo.error && (geo.city || geo.country) ? [geo.city, geo.region, geo.country].filter(Boolean).join(", ") :
+                (asn.country || "Not resolved");
 
-  const html = `
-    <html>
-    <head>
-      <title>NetworkTrace Report #${r.investigation_id}</title>
-      <style>
-        body { font-family: -apple-system, Segoe UI, Arial, sans-serif; color:#222; padding:30px; max-width:800px; margin:0 auto; }
-        h1 { font-size:20px; border-bottom:2px solid #1a4d8f; padding-bottom:10px; }
-        .meta { color:#666; font-size:12px; margin-bottom:20px; }
-      </style>
-    </head>
-    <body>
-      <h1>NetworkTrace Investigation Report</h1>
-      <div class="meta">
-        Investigation #${r.investigation_id} &nbsp;|&nbsp; Generated: ${formatDate(genDate)}
-      </div>
-      <p style="font-size:15px; word-break:break-all;"><b>URL:</b> ${r.url}</p>
+            const tlsIssuer = tls && !tls.error && tls.issuer ?
+                (tls.issuer.organizationName || tls.issuer.commonName || "Verified Issuer") :
+                "Not available";
 
-      ${section("1. PhishGuard Detection", r.phishguard_verdict.confidence,
-        row("Risk Level", r.phishguard_verdict.risk_level) +
-        row("Detected At", formatDate(r.phishguard_verdict.detected_at)))}
+            return `
+        <div class="scorecard-grid">
+          <div class="score-card">
+            <div class="score-card-label">1. PhishGuard Verdict</div>
+            <div><span class="${confClass(r.phishguard_verdict?.confidence)}">${esc(r.phishguard_verdict?.confidence || "Unknown")}</span></div>
+            <div class="score-card-sub">Risk Level: <strong>${esc(r.phishguard_verdict?.risk_level)}</strong></div>
+          </div>
+          <div class="score-card">
+            <div class="score-card-label">2. Network Telemetry</div>
+            <div><span class="${confClass(r.network_evidence?.confidence)}">${esc(r.network_evidence?.confidence || "Unknown")}</span></div>
+            <div class="score-card-sub">${zeekCount} Zeek logs &middot; ${alertCount} IDS alerts</div>
+          </div>
+          <div class="score-card">
+            <div class="score-card-label">3. Source Trace</div>
+            <div><span class="${confClass(r.source_trace?.confidence)}">${esc(r.source_trace?.confidence || "Unknown")}</span></div>
+            <div class="score-card-sub">${trace ? `${(trace.hops || []).length} route hops captured` : "No trace recorded"}</div>
+          </div>
+          <div class="score-card">
+            <div class="score-card-label">4. Infrastructure</div>
+            <div><span class="${confClass(r.infrastructure?.confidence)}">${esc(r.infrastructure?.confidence || "Unknown")}</span></div>
+            <div class="score-card-sub">${infra?.ip ? `Resolved ${esc(infra.ip)}` : "No resolvable IP"}</div>
+          </div>
+        </div>
 
-      ${section("2. Network Evidence (Zeek / Suricata / Wazuh)", r.network_evidence.confidence,
-        row("Zeek Records", r.network_evidence.zeek.length) + zeekHtml +
-        row("Wazuh/Suricata Alerts", r.network_evidence.wazuh_suricata.length) + wazuhHtml)}
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Key Indicators (IOC Summary)</h3>
+              ${infra?.ip ? `<button class="btn btn-sm" onclick="copyText('${esc(infra.ip)}', 'IP copied')">Copy IP</button>` : ""}
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">Target Domain</div><div class="kv-val mono">${esc(r.domain || extractDomain(r.url))}</div></div>
+              <div class="kv-row"><div class="kv-key">Resolved IP</div><div class="kv-val mono">${esc(infra?.ip || "Not resolved")}</div></div>
+              <div class="kv-row"><div class="kv-key">ASN / Hosting</div><div class="kv-val">${asn && !asn.error && asn.asn ? `AS${esc(asn.asn)} &mdash; ${esc(asn.asn_description || asn.network_name || "")}` : "No ASN data"}</div></div>
+              <div class="kv-row"><div class="kv-key">Geolocation</div><div class="kv-val">${esc(geoText)}</div></div>
+              <div class="kv-row"><div class="kv-key">Registrar</div><div class="kv-val">${whois && !whois.error && whois.registrar ? esc(whois.registrar) : "Unavailable"}</div></div>
+              <div class="kv-row"><div class="kv-key">TLS Issuer</div><div class="kv-val">${esc(tlsIssuer)}</div></div>
+            </div>
+          </div>
 
-      ${section("3. Source Device Trace", r.source_trace.confidence, sourceBody)}
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Endpoint &amp; Delivery Context</h3>
+              <button class="btn btn-sm" onclick="setTab('origin')">${origin ? "Edit Origin" : "Log Origin"}</button>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">Reported Hostname</div><div class="kv-val mono">${esc(trace?.device_hostname || r.device?.hostname || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Local IP</div><div class="kv-val mono">${esc(trace?.device_ip || r.device?.ip || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Public Egress IP</div><div class="kv-val mono">${esc(trace?.public_ip || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">URL Source App</div><div class="kv-val">${origin ? `<span class="badge badge-PURPLE">${esc(origin.source_app)}</span>` : '<span style="color:var(--text-muted)">Not self-reported</span>'}</div></div>
+              <div class="kv-row"><div class="kv-key">Analyst Notes</div><div class="kv-val">${origin?.notes ? esc(origin.notes) : '<span style="color:var(--text-muted)">None recorded</span>'}</div></div>
+            </div>
+          </div>
+        </div>
 
-      ${section("4. Infrastructure Intelligence", r.infrastructure.confidence, infraBody)}
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Attacker Attribution Scope</h3>
+            <span class="conf-pill conf-Unknown">${esc(r.attacker_attribution?.status || "Unknown")}</span>
+          </div>
+          <div class="info-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px; color:var(--accent);">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>${esc(r.attacker_attribution?.reason)}</div>
+          </div>
+        </div>
+      `;
+    }
 
-      ${section("5. URL Origin (Self-Reported)", null, originBody)}
+    function renderNetworkTab(r) {
+      const alerts = r.network_evidence?.wazuh_suricata || [];
+      const zeek = r.network_evidence?.zeek || [];
+      const aq = state.alertSearch.trim().toLowerCase();
+      const zq = state.zeekSearch.trim().toLowerCase();
 
-      ${section("6. Attacker Attribution", r.attacker_attribution.status,
-        row("Status", r.attacker_attribution.status) +
-        row("Reasoning", r.attacker_attribution.reason))}
+      // Filter Alerts
+      const filteredAlerts = alerts.filter(w => {
+        if (!aq) return true;
+        return (
+          (w.signature || "").toLowerCase().includes(aq) ||
+          (w.src_ip || "").toLowerCase().includes(aq) ||
+          (w.dest_ip || "").toLowerCase().includes(aq)
+        );
+      });
 
-      <p style="font-size:11px; color:#888; margin-top:20px; border-top:1px solid #ddd; padding-top:10px;">
-        This report was generated automatically by NetworkTrace. Confidence levels reflect evidence strength from independent sources, not legal or definitive proof of attribution.
-      </p>
-    </body>
-    </html>
-  `;
+      // Deduplicate Alerts if toggle enabled
+      let alertsTableHtml = "";
+      if (!filteredAlerts.length) {
+        alertsTableHtml = `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:13px;">No Wazuh / Suricata alerts recorded for this investigation.</div>`;
+      } else if (state.groupAlerts) {
+        const grouped = new Map();
+        filteredAlerts.forEach(w => {
+          const key = `${w.signature}|${w.severity}|${w.src_ip}|${w.dest_ip}|${w.dest_port}`;
+          if (!grouped.has(key)) {
+            grouped.set(key, { ...w, count: 1, latest: w.timestamp });
+          } else {
+            const g = grouped.get(key);
+            g.count += 1;
+            if (w.timestamp > g.latest) g.latest = w.timestamp;
+          }
+        });
+        const rows = Array.from(grouped.values()).sort((a, b) => (a.severity || 9) - (b.severity || 9) || b.count - a.count);
+        alertsTableHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Hits</th>
+                  <th>Alert Signature</th>
+                  <th>Flow (Source &rarr; Dest)</th>
+                  <th>Last Seen</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(w => `
+                  <tr>
+                    <td>${severityBadge(w.severity)}</td>
+                    <td class="mono"><strong>${w.count}&times;</strong></td>
+                    <td>${esc(w.signature)}</td>
+                    <td class="mono">${esc(w.src_ip || "-")} &rarr; ${esc(w.dest_ip || "-")}:${esc(w.dest_port || "-")}</td>
+                    <td style="white-space:nowrap; color:var(--text-secondary);">${esc(formatDate(w.latest))}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        alertsTableHtml = `
+          <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Alert Signature</th>
+                  <th>Flow</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredAlerts.map(w => `
+                  <tr>
+                    <td>${severityBadge(w.severity)}</td>
+                    <td>${esc(w.signature)}</td>
+                    <td class="mono">${esc(w.src_ip || "-")} &rarr; ${esc(w.dest_ip || "-")}:${esc(w.dest_port || "-")}</td>
+                    <td style="white-space:nowrap; color:var(--text-secondary);">${esc(formatDate(w.timestamp))}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
 
-  win.document.write(html);
-  win.document.close();
-  win.focus();
-  setTimeout(() => win.print(), 400);
-}
-function formatDate(iso) {
-  if (!iso) return "N/A";
-  try {
-    // Backend stores UTC timestamps without a timezone marker.
-    // Append "Z" so JavaScript correctly interprets it as UTC
-    // and converts it to the viewer's local time.
-    const isUtc = iso.includes("Z") || iso.includes("+");
-    const d = new Date(isUtc ? iso : iso + "Z");
-    return d.toLocaleString(undefined, {
-      year: "numeric", month: "short", day: "numeric",
-      hour: "2-digit", minute: "2-digit", second: "2-digit"
+      // Filter Zeek
+      const filteredZeek = zeek.filter(z => {
+        if (state.zeekFilter !== "ALL" && (z.log_type || "").toLowerCase() !== state.zeekFilter) return false;
+        if (!zq) return true;
+        return (
+          (z.query || "").toLowerCase().includes(zq) ||
+          (z.host || "").toLowerCase().includes(zq) ||
+          (z.uri || "").toLowerCase().includes(zq) ||
+          (z.src_ip || "").toLowerCase().includes(zq) ||
+          (z.dest_ip || "").toLowerCase().includes(zq)
+        );
+      });
+
+      const zeekTableHtml = !filteredZeek.length
+        ? `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:13px;">No Zeek network telemetry matching current filter.</div>`
+        : `
+          <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Log</th>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Proto</th>
+                  <th>Query / Host / URI</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredZeek.map(z => `
+                  <tr>
+                    <td><span class="badge badge-BLUE">${esc(z.log_type || "log")}</span></td>
+                    <td class="mono">${esc(z.src_ip || "-")}${z.src_port ? ":" + esc(z.src_port) : ""}</td>
+                    <td class="mono">${esc(z.dest_ip || "-")}${z.dest_port ? ":" + esc(z.dest_port) : ""}</td>
+                    <td class="mono">${esc((z.proto || "-").toUpperCase())}</td>
+                    <td class="mono">${esc([z.query, z.host, z.uri].filter(Boolean).join(" ") || "-")}</td>
+                    <td style="white-space:nowrap; color:var(--text-secondary);">${esc(formatDate(z.ts))}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Wazuh &amp; Suricata IDS Alerts (${alerts.length})</h3>
+            <span class="${confClass(r.network_evidence?.confidence)}">${esc(r.network_evidence?.confidence)}</span>
+          </div>
+          <div class="table-toolbar">
+            <input class="form-control" style="max-width:300px; padding:6px 10px;" placeholder="Filter alerts by signature or IP..." value="${esc(state.alertSearch)}" oninput="state.alertSearch=this.value; renderDetail();" />
+            <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-secondary); cursor:pointer;">
+              <input type="checkbox" ${state.groupAlerts ? "checked" : ""} onchange="state.groupAlerts=this.checked; renderDetail();" />
+              Group identical signatures
+            </label>
+          </div>
+          ${alertsTableHtml}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Zeek Protocol Logs (${zeek.length})</h3>
+            <div style="display:flex; gap:6px;">
+              ${["ALL", "dns", "http", "conn"].map(t => `
+                <button class="btn btn-sm ${state.zeekFilter === t ? "btn-primary" : ""}" onclick="state.zeekFilter='${t}'; renderDetail();">${t.toUpperCase()}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="table-toolbar">
+            <input class="form-control" style="max-width:300px; padding:6px 10px;" placeholder="Search query, host, URI, or IP..." value="${esc(state.zeekSearch)}" oninput="state.zeekSearch=this.value; renderDetail();" />
+          </div>
+          ${zeekTableHtml}
+        </div>
+      `;
+    }
+
+    function renderTraceTab(r) {
+      const trace = r.source_trace?.latest_trace;
+      if (!trace) {
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Source Device Trace</h3>
+              <span class="conf-pill conf-Unknown">Unknown</span>
+            </div>
+            <div style="padding:28px; text-align:center; color:var(--text-muted); font-size:13px;">
+              No traceroute recorded for <strong>${esc(r.domain)}</strong> yet.<br/><br/>
+              <button class="btn btn-primary" onclick="runInvestigateFull(${r.investigation_id})">Run Infra &amp; Source Trace</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const hops = trace.hops || [];
+      let pipelineHtml = `
+        <div class="hop-node">
+          <div class="hop-rail"><div class="hop-circle lan">0</div></div>
+          <div class="hop-card">
+            <div>
+              <strong>${esc(trace.device_hostname || "Local Endpoint")}</strong>
+              <span class="mono" style="margin-left:8px; color:var(--text-secondary);">${esc(trace.device_ip || "")}</span>
+            </div>
+            <span class="badge badge-GREEN">Source Device</span>
+          </div>
+        </div>
+      `;
+
+      let prevNum = 0;
+      hops.forEach((h, idx) => {
+        const num = Number(h.hop_number);
+        if (num > prevNum + 1) {
+          const missed = num - prevNum - 1;
+          pipelineHtml += `
+            <div class="hop-node">
+              <div class="hop-rail"><div class="hop-circle gap">*</div></div>
+              <div class="hop-card gap-card">${missed} unresponsive hop${missed > 1 ? "s" : ""} (ICMP filtered / timeout)</div>
+            </div>
+          `;
+        }
+        prevNum = num;
+        const priv = isPrivateIp(h.hop_ip);
+        const isLast = idx === hops.length - 1;
+        pipelineHtml += `
+          <div class="hop-node">
+            <div class="hop-rail"><div class="hop-circle ${priv ? "lan" : isLast ? "dest" : ""}">${esc(h.hop_number)}</div></div>
+            <div class="hop-card">
+              <div class="mono">${esc(h.hop_ip)}</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge ${priv ? "badge-GRAY" : "badge-BLUE"}">${priv ? "Private / ISP Internal" : "Public Transit"}</span>
+                <button class="btn btn-sm" onclick="copyText('${esc(h.hop_ip)}', 'Hop IP copied')">Copy</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      pipelineHtml += `
+        <div class="hop-node">
+          <div class="hop-rail"><div class="hop-circle dest">&#9678;</div></div>
+          <div class="hop-card">
+            <div><strong>Target Destination:</strong> <span class="mono" style="margin-left:6px;">${esc(trace.destination)}</span></div>
+            <span class="badge badge-RED">Target</span>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Originating Endpoint Metadata</h3>
+            <span class="${confClass(r.source_trace?.confidence)}">${esc(r.source_trace?.confidence)}</span>
+          </div>
+          <div class="grid-2">
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">Device Hostname</div><div class="kv-val mono">${esc(trace.device_hostname || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Local Private IP</div><div class="kv-val mono">${esc(trace.device_ip || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Public Egress IP</div><div class="kv-val mono">${esc(trace.public_ip || "Not captured")}</div></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">Destination</div><div class="kv-val mono">${esc(trace.destination)}</div></div>
+              <div class="kv-row"><div class="kv-key">Responding Hops</div><div class="kv-val">${hops.length}</div></div>
+              <div class="kv-row"><div class="kv-key">Captured At</div><div class="kv-val">${esc(formatDate(trace.ts))}</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Network Route Visualization</h3>
+            <span style="font-size:12px; color:var(--text-muted);">${hops.length} responding router${hops.length === 1 ? "" : "s"}</span>
+          </div>
+          <div class="hop-pipeline">${pipelineHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderInfraTab(r) {
+      const d = r.infrastructure?.details;
+      if (!d) {
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Infrastructure Intelligence</h3>
+              <span class="conf-pill conf-Unknown">Unknown</span>
+            </div>
+            <div style="padding:28px; text-align:center; color:var(--text-muted); font-size:13px;">
+              No DNS, WHOIS, ASN, Geolocation, or TLS records captured yet.<br/><br/>
+              <button class="btn btn-primary" onclick="runInvestigateFull(${r.investigation_id})">Run Infrastructure Lookup</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const dns = d.dns_json || {};
+      const whois = d.whois_json || {};
+      const asn = d.asn_json || {};
+      const tls = d.tls_json || {};
+      const geo = d.geo_json || {};
+
+      const renderChips = (arr) => {
+        if (!arr || !arr.length) return `<span style="color:var(--text-muted)">None</span>`;
+        return `<div class="chip-wrap">${arr.map(v => `<span class="chip">${esc(v)}</span>`).join("")}</div>`;
+      };
+
+      const sanList = Array.isArray(tls.san) ? tls.san.map(s => Array.isArray(s) ? s[1] : s) : [];
+      let tlsStatusBadge = "";
+      if (tls.valid_to) {
+        const exp = new Date(tls.valid_to);
+        if (!isNaN(exp.getTime())) {
+          tlsStatusBadge = exp < new Date()
+            ? `<span class="badge badge-RED">Expired</span>`
+            : `<span class="badge badge-GREEN">Valid</span>`;
+        }
+      }
+
+      const hasCoords = geo && typeof geo.lat === "number" && typeof geo.lon === "number";
+      return `
+      
+        <div class="grid-2" style="margin-bottom:16px;">
+          <!-- DNS -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">DNS Records</h3>
+              <span class="${confClass(r.infrastructure?.confidence)}">${esc(r.infrastructure?.confidence)}</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">Primary IP</div><div class="kv-val mono">${esc(d.ip || "None")}</div></div>
+              <div class="kv-row"><div class="kv-key">A (IPv4)</div><div class="kv-val">${renderChips(dns.A)}</div></div>
+              <div class="kv-row"><div class="kv-key">AAAA (IPv6)</div><div class="kv-val">${renderChips(dns.AAAA)}</div></div>
+              <div class="kv-row"><div class="kv-key">NS (Nameservers)</div><div class="kv-val">${renderChips(dns.NS)}</div></div>
+              <div class="kv-row"><div class="kv-key">MX (Mail)</div><div class="kv-val">${renderChips(dns.MX)}</div></div>
+              <div class="kv-row"><div class="kv-key">CNAME</div><div class="kv-val">${renderChips(dns.CNAME)}</div></div>
+            </div>
+          </div>
+
+          <!-- ASN & Geolocation -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">ASN, Hosting &amp; Geolocation</h3>
+              ${hasCoords ? `<a class="btn btn-sm" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(geo.lat)}&mlon=${encodeURIComponent(geo.lon)}#map=10/${encodeURIComponent(geo.lat)}/${encodeURIComponent(geo.lon)}">View Map &#8599;</a>` : ""}
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><div class="kv-key">ASN</div><div class="kv-val mono">${asn.error ? "Unavailable" : (asn.asn ? "AS" + esc(asn.asn) : "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Organization</div><div class="kv-val">${asn.error ? esc(asn.error) : esc(asn.asn_description || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Network Name</div><div class="kv-val mono">${esc(asn.network_name || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Country / Region</div><div class="kv-val">${esc([geo.country || asn.country, geo.region].filter(Boolean).join(" / ") || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">City</div><div class="kv-val">${esc(geo.city || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">ISP</div><div class="kv-val">${esc(geo.isp || "N/A")}</div></div>
+              <div class="kv-row"><div class="kv-key">Coordinates</div><div class="kv-val mono">${hasCoords ? `${esc(geo.lat)}, ${esc(geo.lon)}` : "N/A"}</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- WHOIS -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">WHOIS Registration</h3>
+            </div>
+            ${whois.error ? `<div style="color:var(--text-muted); font-size:13px;">No WHOIS record returned (${esc(whois.error)}).</div>` : `
+              <div class="kv-list">
+                <div class="kv-row"><div class="kv-key">Registrar</div><div class="kv-val">${esc(whois.registrar || "Unavailable")}</div></div>
+                <div class="kv-row"><div class="kv-key">Created On</div><div class="kv-val">${esc(cleanWhoisDate(whois.creation_date))}</div></div>
+                <div class="kv-row"><div class="kv-key">Expires On</div><div class="kv-val">${esc(cleanWhoisDate(whois.expiration_date))}</div></div>
+                <div class="kv-row"><div class="kv-key">WHOIS Nameservers</div><div class="kv-val">${renderChips(whois.name_servers)}</div></div>
+              </div>
+            `}
+          </div>
+
+          <!-- TLS Certificate -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">TLS / SSL Certificate</h3>
+              ${tlsStatusBadge}
+            </div>
+            ${tls.error ? `<div style="color:var(--text-muted); font-size:13px;">No TLS certificate retrieved (${esc(tls.error)}).</div>` : `
+              <div class="kv-list">
+                <div class="kv-row"><div class="kv-key">Subject CN</div><div class="kv-val mono">${esc(tls.subject?.commonName || "N/A")}</div></div>
+                <div class="kv-row"><div class="kv-key">Issuer Org</div><div class="kv-val">${esc(tls.issuer?.organizationName || "N/A")} ${tls.issuer?.countryName ? `(${esc(tls.issuer.countryName)})` : ""}</div></div>
+                <div class="kv-row"><div class="kv-key">Issuer CN</div><div class="kv-val mono">${esc(tls.issuer?.commonName || "N/A")}</div></div>
+                <div class="kv-row"><div class="kv-key">Valid Window</div><div class="kv-val">${esc(tls.valid_from || "?")} &rarr; ${esc(tls.valid_to || "?")}</div></div>
+                <div class="kv-row"><div class="kv-key">SANs (${sanList.length})</div><div class="kv-val">${renderChips(sanList.slice(0, 12))}</div></div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOriginTab(r) {
+      const origin = r.url_origin?.self_reported;
+      const presets = ["Email / Gmail", "WhatsApp", "SMS / Text", "Telegram", "Messenger", "Browser / Ad", "Slack / Teams", "Other"];
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Record URL Origin (Self-Reported)</h3>
+            </div>
+            <form onsubmit="submitUrlOrigin(event, ${r.investigation_id})">
+              <div class="form-group">
+                <label for="origin-app">Where was this link received?</label>
+                <select id="origin-app" class="form-control">
+                  ${presets.map(p => `<option value="${esc(p)}" ${origin?.source_app === p ? "selected" : ""}>${esc(p)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="origin-notes">Analyst / Reporter Notes</label>
+                <textarea id="origin-notes" class="form-control" placeholder="e.g. Sent by spoofed carrier support account claiming overdue invoice...">${esc(origin?.notes || "")}</textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="origin-save-btn">Save Origin Record</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Latest Recorded Origin</h3>
+              ${origin ? `<span class="badge badge-PURPLE">${esc(origin.source_app)}</span>` : `<span class="badge badge-GRAY">Unset</span>`}
+            </div>
+            ${origin ? `
+              <div class="kv-list" style="margin-bottom:14px;">
+                <div class="kv-row"><div class="kv-key">Source App</div><div class="kv-val">${esc(origin.source_app)}</div></div>
+                <div class="kv-row"><div class="kv-key">Notes</div><div class="kv-val">${esc(origin.notes || "No notes added")}</div></div>
+                <div class="kv-row"><div class="kv-key">Logged At</div><div class="kv-val">${esc(formatDate(origin.received_at))}</div></div>
+              </div>
+            ` : `<p style="color:var(--text-muted); font-size:13px; margin-top:0;">No self-reported origin has been recorded for this case yet.</p>`}
+            <div class="info-banner">
+              <div>${esc(r.url_origin?.note || "User-provided information; not independently verified by network forensics.")}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- Actions ----------------
+
+    async function handleQuickAnalyze(e) {
+      e.preventDefault();
+      const input = document.getElementById("analyze-input");
+      const btn = document.getElementById("analyze-btn");
+      const q = input.value.trim();
+      if (!q) return;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Analyzing...`;
+      toast(`Running full analysis on ${q}...`, "info");
+
+      try {
+        const res = await fetch(`${API}/analyze-domain?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (data.error) {
+          toast(`Analysis failed: ${data.error}`, "error");
+        } else {
+          input.value = "";
+          toast(`Analysis complete for #${data.investigation_id} (${data.domain})`, "success");
+          await loadInvestigations();
+          state.activeId = data.investigation_id;
+          state.activeReport = data;
+          state.activeTab = "overview";
+          renderQueue();
+          renderDetail();
+        }
+      } catch (err) {
+        toast(`Network error: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze Now";
+      }
+    }
+
+    async function runInvestigateFull(id) {
+      const btn = document.getElementById("btn-infra");
+      if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Running...`; }
+      try {
+        const res = await fetch(`${API}/investigate-full/${id}`, { method: "POST" });
+        const data = await res.json();
+        const summary = [
+          data.infra ? `Infra: ${data.infra}` : (data.infra_error ? `Infra err` : null),
+          data.source_trace ? `Trace: ${data.source_trace}` : (data.source_trace_error ? `Trace err` : null)
+        ].filter(Boolean).join(" · ");
+        toast(summary || "Infrastructure & source trace completed", "success");
+        await loadReport(id, true);
+      } catch (err) {
+        toast("Investigation failed: " + err.message, "error");
+        if (btn) { btn.disabled = false; btn.textContent = "Run Infra & Trace"; }
+      }
+    }
+
+    async function runInvestigateNetwork(id) {
+      const btn = document.getElementById("btn-net");
+      if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Analyzing...`; }
+      try {
+        const res = await fetch(`${API}/investigate-network/${id}`, { method: "POST" });
+        const data = await res.json();
+        const parts = [];
+        if (data.zeek_parsed) parts.push(`Zeek: ${data.zeek_parsed}`);
+        if (data.suricata_ingested) parts.push(`Suricata ingested`);
+        if (data.wazuh) parts.push(`Wazuh: ${data.wazuh}`);
+        if (data.pcap_error || data.zeek_error || data.suricata_error) {
+          toast(`Completed with warnings: ${data.pcap_error || data.zeek_error || data.suricata_error}`, "warn");
+        } else {
+          toast(parts.join(" · ") || "Network analysis completed", "success");
+        }
+        await loadReport(id, true);
+      } catch (err) {
+        toast("Network analysis failed: " + err.message, "error");
+        if (btn) { btn.disabled = false; btn.textContent = "Run Zeek / Suricata"; }
+      }
+    }
+
+    async function submitUrlOrigin(e, id) {
+      e.preventDefault();
+      const btn = document.getElementById("origin-save-btn");
+      const source_app = document.getElementById("origin-app").value;
+      const notes = document.getElementById("origin-notes").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const res = await fetch(`${API}/url-origin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ investigation_id: id, source_app, notes: notes || null })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        toast("URL origin saved to case", "success");
+        await loadReport(id, true);
+      } catch (err) {
+        toast("Failed to save origin: " + err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "Save Origin Record";
+      }
+    }
+
+    async function deleteInvestigation(e, id) {
+      e.stopPropagation();
+      if (!confirm(`Delete investigation #${id} and all correlated evidence?`)) return;
+      try {
+        await fetch(`${API}/investigations/${id}`, { method: "DELETE" });
+        toast(`Deleted investigation #${id}`, "info");
+        if (state.activeId === id) {
+          state.activeId = null;
+          state.activeReport = null;
+          document.getElementById("detail-pane").innerHTML = `
+            <div class="empty-hero">
+              <h2>Investigation Deleted</h2>
+              <p>Select another investigation from the queue to view its report.</p>
+            </div>`;
+        }
+        await loadInvestigations();
+      } catch (err) {
+        toast("Delete failed: " + err.message, "error");
+      }
+    }
+
+    // Manual Case Modal
+    function openNewModal() {
+      document.getElementById("new-case-modal").classList.add("open");
+      setTimeout(() => document.getElementById("new-url").focus(), 40);
+    }
+
+    function closeNewModal() {
+      document.getElementById("new-case-modal").classList.remove("open");
+    }
+
+    async function submitNewCase(e) {
+      e.preventDefault();
+      const btn = document.getElementById("new-case-submit");
+      const url = document.getElementById("new-url").value.trim();
+      const risk_level = document.getElementById("new-risk").value;
+      const event_id = document.getElementById("new-event-id").value.trim() || `manual-${Date.now()}`;
+      const device_hostname = document.getElementById("new-hostname").value.trim() || null;
+      const device_ip = document.getElementById("new-ip").value.trim() || null;
+
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+      try {
+        const res = await fetch(`${API}/investigate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event_id,
+            url: url.includes("://") ? url : `http://${url}`,
+            risk_level,
+            detected_at: new Date().toISOString().replace("Z", ""),
+            device_hostname,
+            device_ip
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        closeNewModal();
+        e.target.reset();
+        toast("Investigation created", "success");
+        await loadInvestigations();
+        if (state.investigations.length) {
+          loadReport(state.investigations[0].id);
+        }
+      } catch (err) {
+        toast("Failed to create case: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Investigation";
+      }
+    }
+
+    // Exports
+    function exportJSON() {
+      if (!state.activeReport) return;
+      const blob = new Blob([JSON.stringify(state.activeReport, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `networktrace-case-${state.activeReport.investigation_id}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("Exported JSON report", "success");
+    }
+
+    async function downloadReportPDF(id) {
+      const res = await fetch(`${API}/full-report/${id}`);
+      const r = await res.json();
+      const win = window.open("", "_blank");
+      if (!win) {
+        toast("Pop-up blocked — allow pop-ups to export PDF", "warn");
+        return;
+      }
+
+      const row = (label, val) => `
+        <div class="row"><div class="lbl">${esc(label)}</div><div class="val">${val}</div></div>`;
+
+      const sec = (title, conf, body) => `
+        <section>
+          <div class="sec-hd">
+            <h3>${esc(title)}</h3>
+            ${conf ? `<span class="pill">${esc(conf)}</span>` : ""}
+          </div>
+          ${body}
+        </section>`;
+
+      const d = r.infrastructure?.details;
+      const dns = d?.dns_json || {};
+      const whois = d?.whois_json || {};
+      const asn = d?.asn_json || {};
+      const tls = d?.tls_json || {};
+      const geo = d?.geo_json || {};
+      const t = r.source_trace?.latest_trace;
+      const o = r.url_origin?.self_reported;
+
+      // Summarize repeated alerts in PDF so 300 duplicate rows don't create 20 blank pages
+      const alertSummaryMap = new Map();
+      (r.network_evidence?.wazuh_suricata || []).forEach(w => {
+        const k = `${w.signature}|${w.severity}|${w.src_ip}|${w.dest_ip}|${w.dest_port}`;
+        if (!alertSummaryMap.has(k)) alertSummaryMap.set(k, { ...w, count: 1 });
+        else alertSummaryMap.get(k).count += 1;
+      });
+      const alertRows = Array.from(alertSummaryMap.values()).map(w =>
+        `<div class="log">[${w.count}&times; | Sev ${esc(w.severity)}] ${esc(w.signature)} &mdash; ${esc(w.src_ip)} &rarr; ${esc(w.dest_ip)}:${esc(w.dest_port)}</div>`
+      ).join("");
+
+      const zeekRows = (r.network_evidence?.zeek || []).map(z =>
+        `<div class="log">[${esc(z.log_type)}] ${esc(z.src_ip || "-")} &rarr; ${esc(z.dest_ip || "-")}:${esc(z.dest_port || "-")} ${esc(z.query || z.host || "")}</div>`
+      ).join("");
+
+      const html = `<!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <title>NetworkTrace Forensic Report #${r.investigation_id}</title>
+          <style>
+            body { font-family: -apple-system, Segoe UI, Arial, sans-serif; color: #0f172a; max-width: 820px; margin: 0 auto; padding: 32px; line-height: 1.45; }
+            .doc-hd { display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px; }
+            .doc-hd h1 { margin: 0; font-size: 21px; color: #0f172a; }
+            .meta { font-size: 12px; color: #475569; }
+            .target-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px 16px; margin-bottom:18px; font-size:13px; word-break:break-all; }
+            section { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; page-break-inside: avoid; }
+            .sec-hd { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px; }
+            .sec-hd h3 { margin:0; font-size:14px; color:#1e3a8a; text-transform:uppercase; letter-spacing:0.03em; }
+            .pill { font-size:11px; padding:2px 9px; border-radius:99px; background:#eff6ff; color:#1d4ed8; font-weight:600; }
+            .row { display:flex; padding:5px 0; font-size:12.5px; border-bottom:1px solid #f1f5f9; }
+            .row:last-child { border-bottom:none; }
+            .lbl { width:165px; color:#64748b; flex-shrink:0; font-weight:600; }
+            .val { flex:1; word-break:break-word; }
+            .log { font-family: Consolas, monospace; font-size:11px; background:#f1f5f9; padding:5px 9px; margin:4px 0; border-radius:4px; }
+            footer { font-size:11px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:10px; margin-top:20px; }
+          </style>
+        </head>
+        <body>
+          <div class="doc-hd">
+            <div>
+              <h1>NetworkTrace Forensic Report</h1>
+              <div class="meta">Case #${r.investigation_id} &middot; Risk: <strong>${esc(r.phishguard_verdict?.risk_level)}</strong></div>
+            </div>
+            <div class="meta">Generated: ${esc(formatDate(new Date().toISOString()))}</div>
+          </div>
+
+          <div class="target-box">
+            <strong>Target URL:</strong> ${esc(r.url)}<br/>
+            <strong>Defanged:</strong> ${esc(defangUrl(r.url))}
+          </div>
+
+          ${sec("1. PhishGuard Detection", r.phishguard_verdict?.confidence,
+            row("Risk Level", esc(r.phishguard_verdict?.risk_level)) +
+            row("Detected At", esc(formatDate(r.phishguard_verdict?.detected_at)))
+          )}
+
+          ${sec("2. Network Evidence (Zeek / Suricata / Wazuh)", r.network_evidence?.confidence,
+            row("Zeek Records", String((r.network_evidence?.zeek || []).length)) + zeekRows +
+            row("Wazuh/Suricata Alerts", `${(r.network_evidence?.wazuh_suricata || []).length} total (${alertSummaryMap.size} unique)`) + alertRows
+          )}
+
+          ${sec("3. Source Device Trace", r.source_trace?.confidence,
+            t ? (
+              row("Device", `${esc(t.device_hostname)} (${esc(t.device_ip)})`) +
+              row("Public Egress IP", esc(t.public_ip || "N/A")) +
+              row("Destination", esc(t.destination)) +
+              row("Responding Hops", String((t.hops || []).length)) +
+              (t.hops || []).map(h => `<div class="log">Hop ${esc(h.hop_number)}: ${esc(h.hop_ip)}</div>`).join("")
+            ) : row("Status", "No trace recorded")
+          )}
+
+          ${sec("4. Infrastructure Intelligence", r.infrastructure?.confidence,
+            d ? (
+              row("Resolved IP", esc(d.ip || "N/A")) +
+              row("DNS A Records", esc((dns.A || []).join(", ") || "None")) +
+              row("DNS NS Records", esc((dns.NS || []).join(", ") || "None")) +
+              row("Registrar", esc(whois.error ? "No record" : (whois.registrar || "N/A"))) +
+              row("Created / Expires", `${esc(cleanWhoisDate(whois.creation_date))} / ${esc(cleanWhoisDate(whois.expiration_date))}`) +
+              row("ASN / Hosting", esc(asn.error ? "No data" : `AS${asn.asn} — ${asn.asn_description}`)) +
+              row("Geolocation", esc([geo.city, geo.region, geo.country || asn.country].filter(Boolean).join(", ") || "N/A")) +
+              row("TLS Issuer", esc(tls.error ? "None" : (tls.issuer?.organizationName || tls.issuer?.commonName || "N/A")))
+            ) : row("Status", "No infrastructure data recorded")
+          )}
+
+          ${sec("5. URL Origin (Self-Reported)", null,
+            o ? row("Source App", esc(o.source_app)) + row("Notes", esc(o.notes || "-"))
+              : row("Status", "Not provided")
+          )}
+
+          ${sec("6. Attacker Attribution", r.attacker_attribution?.status,
+            row("Status", esc(r.attacker_attribution?.status)) +
+            row("Scope Note", esc(r.attacker_attribution?.reason))
+          )}
+
+          <footer>
+            Generated automatically by NetworkTrace. Confidence levels reflect independent technical evidence strength and do not constitute legal proof of attribution.
+          </footer>
+        </body>
+        </html>`;
+
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 350);
+    }
+
+    // ---------------- Keyboard Shortcuts ----------------
+
+    document.addEventListener("keydown", e => {
+      const tag = document.activeElement?.tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") closeNewModal();
+      if (typing) return;
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("queue-search").focus();
+      } else if (e.key === "r" || e.key === "R") {
+        loadInvestigations(true);
+      }
     });
-  } catch (e) {
-    return iso;
-  }
-}
-async function deleteInvestigation(event, id) {
-  event.stopPropagation(); // don't trigger the card's click-to-load-report
-  if (!confirm(`Delete investigation #${id}?`)) return;
-  await fetch(`${API}/investigations/${id}`, { method: "DELETE" });
-  if (activeId === id) {
-    activeId = null;
-    document.getElementById("detail-panel").innerHTML = '<div class="empty-state">Select an investigation from the left.</div>';
-  }
-  loadInvestigations();
-}
-loadInvestigations();
+
+    // Boot
+    loadInvestigations();
     </script>
+</body>
+
+</html>f (typing) return; if (e.key === "/") { e.preventDefault(); document.getElementById("queue-search").focus(); } else if (e.key === "r" || e.key === "R") { loadInvestigations(true); } }); // Boot loadInvestigations();
+</script>
 </body>
 
 </html>

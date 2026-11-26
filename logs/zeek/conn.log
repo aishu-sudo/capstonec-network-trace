@@ -3,9 +3,9 @@
 #empty_field	(empty)
 #unset_field	-
 #path	conn
-#open	2026-11-25-19-18-50
+#open	2026-11-26-13-22-10
 #fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents	ip_proto
 #types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]	count
-1795634329.443260	CyjyN91wU2kENKUMW	192.168.0.106	20	8.8.8.8	80	tcp	http	-	-	-	S0	T	F	0	ST	1	73	0	0	-	6
-1795634329.442259	Cn2Dlx1S9A6m4zwXHj	192.168.0.106	53	8.8.8.8	53	udp	dns	-	-	-	S0	T	F	0	D	1	53	0	0	-	17
-#close	2026-11-25-19-18-50
+1795699329.767359	CSltwl2Gd0y1qqfnt9	192.168.0.101	20	8.8.8.8	80	tcp	http	-	-	-	S0	T	F	0	ST	1	73	0	0	-	6
+1795699329.766360	CFtrq52EvqzyPqfgWf	192.168.0.101	53	8.8.8.8	53	udp	dns	-	-	-	S0	T	F	0	D	1	53	0	0	-	17
+#close	2026-11-26-13-22-10

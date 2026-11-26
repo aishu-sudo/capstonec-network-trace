@@ -696,3 +696,88 @@ rules failed, 0 rules skipped
 [1 - Suricata-Main] 2026-11-25 19:19:08 Info: suricata: time elapsed 0.218s
 [16 - RX#01] 2026-11-25 19:19:08 Notice: pcap: read 1 file, 2 packets, 126 bytes
 [1 - Suricata-Main] 2026-11-25 19:19:08 Info: counters: Alerts: 3
+[1 - Suricata-Main] 2026-11-26 12:55:27 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: cpu: CPUs/cores online: 16
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-26 12:55:27 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-26 12:55:34 Info: detect: 1 rule files processed. 53395 rules successfully loaded, 0 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-26 12:55:34 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-26 12:55:34 Info: detect: 53400 signatures processed. 1258 are IP-only rules, 4532 are inspecting packet payload, 47373 inspect application layer, 111 are decoder event only
+[16 - RX#01] 2026-11-26 12:55:43 Info: pcap: Starting file run for /pcaps/auto_54.pcap
+[1 - Suricata-Main] 2026-11-26 12:55:43 Notice: threads: Threads created -> RX: 1 W: 16 FM: 1 FR: 1   Engine started.
+[16 - RX#01] 2026-11-26 12:55:43 Info: pcap: pcap file /pcaps/auto_54.pcap end of file reached (pcap err code 0)
+[1 - Suricata-Main] 2026-11-26 12:55:43 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-26 12:55:44 Info: suricata: time elapsed 0.195s
+[16 - RX#01] 2026-11-26 12:55:44 Notice: pcap: read 1 file, 2 packets, 144 bytes
+[1 - Suricata-Main] 2026-11-26 12:55:44 Info: counters: Alerts: 2
+[1 - Suricata-Main] 2026-11-26 12:56:01 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: cpu: CPUs/cores online: 16
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-26 12:56:01 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-26 12:56:08 Info: detect: 1 rule files processed. 53395 rules successfully loaded, 0 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-26 12:56:08 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-26 12:56:08 Info: detect: 53400 signatures processed. 1258 are IP-only rules, 4532 are inspecting packet payload, 47373 inspect application layer, 111 are decoder event only
+[16 - RX#01] 2026-11-26 12:56:17 Info: pcap: Starting file run for /pcaps/auto_54.pcap
+[1 - Suricata-Main] 2026-11-26 12:56:17 Notice: threads: Threads created -> RX: 1 W: 16 FM: 1 FR: 1   Engine started.
+[16 - RX#01] 2026-11-26 12:56:17 Info: pcap: pcap file /pcaps/auto_54.pcap end of file reached (pcap err code 0)
+[1 - Suricata-Main] 2026-11-26 12:56:17 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-26 12:56:17 Info: suricata: time elapsed 0.181s
+[16 - RX#01] 2026-11-26 12:56:17 Notice: pcap: read 1 file, 2 packets, 144 bytes
+[1 - Suricata-Main] 2026-11-26 12:56:17 Info: counters: Alerts: 2
+[1 - Suricata-Main] 2026-11-26 13:05:48 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: cpu: CPUs/cores online: 16
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-26 13:05:48 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-26 13:05:55 Info: detect: 1 rule files processed. 53395 rules successfully loaded, 0 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-26 13:05:55 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-26 13:05:55 Info: detect: 53400 signatures processed. 1258 are IP-only rules, 4532 are inspecting packet payload, 47373 inspect application layer, 111 are decoder event only
+[16 - RX#01] 2026-11-26 13:06:04 Info: pcap: Starting file run for /pcaps/auto_25.pcap
+[1 - Suricata-Main] 2026-11-26 13:06:04 Notice: threads: Threads created -> RX: 1 W: 16 FM: 1 FR: 1   Engine started.
+[16 - RX#01] 2026-11-26 13:06:04 Info: pcap: pcap file /pcaps/auto_25.pcap end of file reached (pcap err code 0)
+[1 - Suricata-Main] 2026-11-26 13:06:04 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-26 13:06:04 Info: suricata: time elapsed 0.184s
+[16 - RX#01] 2026-11-26 13:06:04 Notice: pcap: read 1 file, 2 packets, 126 bytes
+[1 - Suricata-Main] 2026-11-26 13:06:04 Info: counters: Alerts: 2
+[1 - Suricata-Main] 2026-11-26 13:16:17 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: cpu: CPUs/cores online: 16
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-26 13:16:17 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-26 13:16:25 Info: detect: 1 rule files processed. 53395 rules successfully loaded, 0 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-26 13:16:25 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-26 13:16:25 Info: detect: 53400 signatures processed. 1258 are IP-only rules, 4532 are inspecting packet payload, 47373 inspect application layer, 111 are decoder event only
+[16 - RX#01] 2026-11-26 13:16:34 Info: pcap: Starting file run for /pcaps/auto_54.pcap
+[1 - Suricata-Main] 2026-11-26 13:16:34 Notice: threads: Threads created -> RX: 1 W: 16 FM: 1 FR: 1   Engine started.
+[16 - RX#01] 2026-11-26 13:16:34 Info: pcap: pcap file /pcaps/auto_54.pcap end of file reached (pcap err code 0)
+[1 - Suricata-Main] 2026-11-26 13:16:34 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-26 13:16:34 Info: suricata: time elapsed 0.172s
+[16 - RX#01] 2026-11-26 13:16:34 Notice: pcap: read 1 file, 2 packets, 144 bytes
+[1 - Suricata-Main] 2026-11-26 13:16:34 Info: counters: Alerts: 2
+[1 - Suricata-Main] 2026-11-26 13:22:11 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: cpu: CPUs/cores online: 16
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-26 13:22:11 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-26 13:22:18 Info: detect: 1 rule files processed. 53395 rules successfully loaded, 0 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-26 13:22:18 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-26 13:22:18 Info: detect: 53400 signatures processed. 1258 are IP-only rules, 4532 are inspecting packet payload, 47373 inspect application layer, 111 are decoder event only
+[16 - RX#01] 2026-11-26 13:22:27 Info: pcap: Starting file run for /pcaps/auto_53.pcap
+[1 - Suricata-Main] 2026-11-26 13:22:27 Notice: threads: Threads created -> RX: 1 W: 16 FM: 1 FR: 1   Engine started.
+[16 - RX#01] 2026-11-26 13:22:27 Info: pcap: pcap file /pcaps/auto_53.pcap end of file reached (pcap err code 0)
+[1 - Suricata-Main] 2026-11-26 13:22:27 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-26 13:22:27 Info: suricata: time elapsed 0.182s
+[16 - RX#01] 2026-11-26 13:22:27 Notice: pcap: read 1 file, 2 packets, 126 bytes
+[1 - Suricata-Main] 2026-11-26 13:22:27 Info: counters: Alerts: 3

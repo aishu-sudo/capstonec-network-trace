@@ -82,3 +82,14 @@
 11/25/2026-19:18:49.443260  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.106:20 -> 8.8.8.8:80
 11/25/2026-19:18:49.442259  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
 11/25/2026-19:18:49.442259  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.106:53 -> 8.8.8.8:53
+11/26/2026-12:55:25.511343  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.101:20 -> 8.8.8.8:80
+11/26/2026-12:55:25.510843  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
+11/26/2026-12:56:00.199248  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.101:20 -> 8.8.8.8:80
+11/26/2026-12:56:00.198248  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
+11/26/2026-13:05:46.461961  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.101:20 -> 8.8.8.8:80
+11/26/2026-13:05:46.461461  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
+11/26/2026-13:16:16.206823  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
+11/26/2026-13:16:16.207321  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.101:20 -> 8.8.8.8:80
+11/26/2026-13:22:09.767359  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.0.101:20 -> 8.8.8.8:80
+11/26/2026-13:22:09.766360  [**] [1:1000001:1] NetworkTrace TEST ALERT - traffic to test host [**] [Classification: (null)] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
+11/26/2026-13:22:09.766360  [**] [1:2038568:1] ET INFO URL Shortener Service Domain in DNS Lookup (cutt .ly) [**] [Classification: Misc activity] [Priority: 3] {UDP} 192.168.0.101:53 -> 8.8.8.8:53
