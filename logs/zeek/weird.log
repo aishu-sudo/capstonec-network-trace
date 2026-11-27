@@ -3,8 +3,8 @@
 #empty_field	(empty)
 #unset_field	-
 #path	weird
-#open	2026-11-26-13-22-10
+#open	2026-11-27-10-17-07
 #fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
 #types	time	string	addr	port	addr	port	string	string	bool	string	string
-1795699329.767359	CSltwl2Gd0y1qqfnt9	192.168.0.101	20	8.8.8.8	80	SYN_with_data	-	F	zeek	TCP
-#close	2026-11-26-13-22-10
+1795774626.633933	CroVtr1JJ0Zbo7JFV3	192.168.0.109	20	8.8.8.8	80	SYN_with_data	-	F	zeek	TCP
+#close	2026-11-27-10-17-07
