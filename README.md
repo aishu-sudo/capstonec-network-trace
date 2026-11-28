@@ -404,7 +404,7 @@ NetworkTrace/
 ```
 
 ---
-
+<div align="left">
 ## 💻 Quick Start & Installation
 
 ### 1. Clone the Repository
@@ -560,7 +560,7 @@ Developed as part of the PhishScope Cybersecurity Capstone Project.
 **Backend Framework:** FastAPI  
 **Database:** SQLite  
 **Core Integrations:** Zeek, Suricata and Wazuh
-
+</div>
 **Keywords:** Network Forensics, Network Tracing, Traceroute, Infrastructure Intelligence, DNS Investigation, WHOIS, ASN, TLS Analysis, Zeek, Suricata, Wazuh, IDS Integration, PCAP Analysis, Digital Forensics, Cybersecurity Investigation.
 
 </div>
