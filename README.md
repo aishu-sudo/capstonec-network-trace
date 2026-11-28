@@ -336,6 +336,8 @@ NetworkTrace exposes REST API endpoints for investigation management, evidence i
 
 ## 📁 Repository Structure
 
+## ◈ Repository Structure
+
 ```text
 NetworkTrace/
 │
@@ -353,55 +355,24 @@ NetworkTrace/
 │   ├── reset_tables.py
 │   │   └── Database table reset utility
 │   │
-│   └── static/
-│       └── index.html
-│
-├── modules/
-│   ├── source_trace.py
-│   │   └── Local/public IP identification and traceroute
+│   ├── static/
+│   │   └── index.html
+│   │       └── NetworkTrace investigation dashboard
 │   │
-│   ├── infra_intel.py
-│   │   └── DNS, WHOIS, ASN, TLS and geolocation
-│   │
-│   ├── zeek_parser.py
-│   │   └── Zeek connection, DNS and HTTP log processing
-│   │
-│   ├── wazuh_fetch.py
-│   │   └── Wazuh indexer alert retrieval and forwarding
-│   │
-│   └── report_generator.py
-│       └── Markdown forensic report generation
-│
-├── logs/
-│   ├── zeek/
-│   │   ├── conn.log
-│   │   ├── dns.log
-│   │   ├── http.log
-│   │   ├── packet_filter.log
-│   │   └── weird.log
-│   │
-│   └── suricata/
-│       ├── eve.json
-│       ├── fast.log
-│       ├── stats.log
-│       └── suricata.log
-│
-├── integrations/
-│   ├── zeek/
-│   │   └── Zeek integration configuration
-│   │
-│   └── suricata/
-│       ├── suricata.yaml
-│       ├── classification.config
-│       ├── reference.config
-│       ├── threshold.config
-│       └── rules/
-│           ├── combined.rules
-│           ├── local.rules
-│           └── suricata.rules
-│
-└── README.md
+│   └── modules/
+│       ├── source_trace.py
+│       │   └── Local/public IP identification and traceroute
+│       │
+│       ├── infra_intel.py
+│       │   └── DNS, WHOIS, ASN, TLS and geolocation
+│       │
+│       ├── zeek_parser.py
+│       │   └── Zeek connection, DNS and HTTP log processing
+│       │
+│       └── wazuh_fetch.py
+│           └── Wazuh security alert retrieval
 ```
+
 
 ---
 <div align="left">
