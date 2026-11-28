@@ -15,7 +15,7 @@
 > **Technology:** Python • FastAPI • SQLite • Zeek • Suricata • Wazuh • Docker
 
 ---
-
+<div align="right">
 ## 📌 Overview & Research Problem
 
 Modern phishing attacks frequently involve suspicious hosting infrastructure, malicious DNS resolution, deceptive network communication, and compromised web services. Traditional URL-based detection alone cannot provide sufficient visibility into the underlying network infrastructure or associated security events.
@@ -34,6 +34,8 @@ NetworkTrace transforms a phishing detection event into a broader network invest
 
 ---
 
+</div>
+<div align="right">
 ## 🌐 Core Features & Investigation Capabilities
 
 ### 🔍 1. Source Network Tracing
@@ -191,6 +193,7 @@ The report provides an organized view of collected evidence to support security 
 
 ## 🌟 System Architecture & Investigation Workflow
 
+</div>
 NetworkTrace follows a multi-stage investigation architecture.
 
 ```text
