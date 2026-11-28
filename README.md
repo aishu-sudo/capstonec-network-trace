@@ -335,30 +335,43 @@ NetworkTrace exposes REST API endpoints for investigation management, evidence i
 
 ---
 
-## 📁 Repository Structure
 
-## ◈ Repository Structure
+
+---
 
 ## 📁 Project Structure
 
 ```text
 NetworkTrace/
 └── backend/
-    ├── main.py              # FastAPI app, API endpoints, investigation orchestration, evidence storage
-    ├── networktrace.db      # SQLite investigation database
-    ├── cleanup.py           # Investigation database cleanup utility
-    ├── reset_tables.py      # Database table reset utility
+    ├── main.py
+    ├── networktrace.db
+    ├── cleanup.py
+    ├── reset_tables.py
     ├── static/
-    │   └── index.html       # NetworkTrace investigation dashboard
+    │   └── index.html
     └── modules/
-        ├── source_trace.py  # Local/public IP identification and traceroute
-        ├── infra_intel.py   # DNS, WHOIS, ASN, TLS and geolocation
-        ├── zeek_parser.py   # Zeek connection, DNS and HTTP log processing
-        └── wazuh_fetch.py   # Wazuh security alert retrieval
+        ├── source_trace.py
+        ├── infra_intel.py
+        ├── zeek_parser.py
+        └── wazuh_fetch.py
 ```
 
+**Directory Overview**
 
----
+| File / Directory | Purpose |
+|---|---|
+| `main.py` | FastAPI application, API endpoints, investigation orchestration and evidence storage |
+| `networktrace.db` | SQLite investigation database |
+| `cleanup.py` | Investigation database cleanup utility |
+| `reset_tables.py` | Database table reset utility |
+| `static/index.html` | NetworkTrace investigation dashboard |
+| `source_trace.py` | Local/public IP identification and traceroute |
+| `infra_intel.py` | DNS, WHOIS, ASN, TLS and geolocation |
+| `zeek_parser.py` | Zeek connection, DNS and HTTP log processing |
+| `wazuh_fetch.py` | Wazuh security alert retrieval |
+
+
 <div align="left">
 ## 💻 Quick Start & Installation
 
