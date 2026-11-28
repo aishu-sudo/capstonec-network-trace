@@ -194,6 +194,7 @@ The report provides an organized view of collected evidence to support security 
 ## 🌟 System Architecture & Investigation Workflow
 
 </div>
+<div align="middle">
 NetworkTrace follows a multi-stage investigation architecture.
 
 ```text
@@ -257,7 +258,7 @@ NetworkTrace follows a multi-stage investigation architecture.
 ```
 
 ---
-
+</div>
 ## 🔄 Automated Investigation Pipeline
 
 When PhishScope sends a suspicious URL detection event, NetworkTrace follows this workflow:
@@ -338,39 +339,22 @@ NetworkTrace exposes REST API endpoints for investigation management, evidence i
 
 ## ◈ Repository Structure
 
+## 📁 Project Structure
+
 ```text
 NetworkTrace/
-│
-├── backend/
-│   ├── main.py
-│   │   └── FastAPI application, API endpoints,
-│   │       investigation orchestration and evidence storage
-│   │
-│   ├── networktrace.db
-│   │   └── SQLite investigation database
-│   │
-│   ├── cleanup.py
-│   │   └── Investigation database cleanup utility
-│   │
-│   ├── reset_tables.py
-│   │   └── Database table reset utility
-│   │
-│   ├── static/
-│   │   └── index.html
-│   │       └── NetworkTrace investigation dashboard
-│   │
-│   └── modules/
-│       ├── source_trace.py
-│       │   └── Local/public IP identification and traceroute
-│       │
-│       ├── infra_intel.py
-│       │   └── DNS, WHOIS, ASN, TLS and geolocation
-│       │
-│       ├── zeek_parser.py
-│       │   └── Zeek connection, DNS and HTTP log processing
-│       │
-│       └── wazuh_fetch.py
-│           └── Wazuh security alert retrieval
+└── backend/
+    ├── main.py              # FastAPI app, API endpoints, investigation orchestration, evidence storage
+    ├── networktrace.db      # SQLite investigation database
+    ├── cleanup.py           # Investigation database cleanup utility
+    ├── reset_tables.py      # Database table reset utility
+    ├── static/
+    │   └── index.html       # NetworkTrace investigation dashboard
+    └── modules/
+        ├── source_trace.py  # Local/public IP identification and traceroute
+        ├── infra_intel.py   # DNS, WHOIS, ASN, TLS and geolocation
+        ├── zeek_parser.py   # Zeek connection, DNS and HTTP log processing
+        └── wazuh_fetch.py   # Wazuh security alert retrieval
 ```
 
 
